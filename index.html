@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>台股技術籌碼分析｜布林通道・KD・外資籌碼</title>
+  <meta name="description" content="自訂台灣股票代號觀察清單，開啟自動更新最新日 K 線、布林通道、KD 指標、外資籌碼與圖表直接標註分析。" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' fill='%23ffffff'%3ETW%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">TW</div>
+        <div>
+          <h1>台股技術籌碼分析</h1>
+          <p class="brand-sub">布林通道・KD 指標・外資籌碼</p>
+        </div>
+      </div>
+
+      <form id="addForm" class="search-form" autocomplete="off">
+        <div class="search-box">
+          <input
+            id="codeInput"
+            type="text"
+            placeholder="輸入台股代號或名稱（如 2330、00878、長榮）"
+            aria-label="搜尋或新增台股代號"
+          />
+          <div id="quickDrop" class="search-dropdown hidden" role="listbox"></div>
+        </div>
+        <button id="addBtn" type="submit" class="btn btn-primary">+ 加入</button>
+      </form>
+
+      <div class="topbar-actions">
+        <span id="modeBadge" class="update-badge">載入中…</span>
+        <button id="refreshBtn" type="button" class="btn btn-secondary" title="立即重新抓取全部最新行情與籌碼">
+          <span id="refreshIcon" aria-hidden="true">↻</span> 更新
+        </button>
+        <button id="themeBtn" type="button" class="btn btn-icon" title="切換深淺主題" aria-label="切換深淺主題">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden" role="alert"></div>
+
+  <main class="workspace">
+    <aside class="watchlist-panel" aria-label="自選觀察清單">
+      <div class="panel-header">
+        <div>
+          <h2>自選清單</h2>
+          <span id="watchCount" class="count-badge">0 檔</span>
+        </div>
+        <span class="auto-badge">開啟自動更新</span>
+      </div>
+      <div id="watchList" class="watchlist-items"></div>
+    </aside>
+
+    <section class="detail-panel" aria-live="polite">
+      <div id="emptyBox" class="empty-state hidden">
+        <h2>自選清單目前為空</h2>
+        <p>請在上方輸入台灣上市／上櫃股票或 ETF 代號（如 <code>2330</code>、<code>0050</code>、<code>00878</code>、<code>2603</code>），系統將立即抓取最新行情並分析。</p>
+      </div>
+
+      <div id="detailWrap" class="detail-content">
+        <!-- Compact Hero + Integrated Verdict & Key Levels -->
+        <div class="card hero-card">
+          <div class="hero-row">
+            <div class="hero-id">
+              <h2 id="stockName">—</h2>
+              <span id="stockCode" class="code-tag num">—</span>
+              <span id="stockMarket" class="meta-tag">—</span>
+              <span id="stockIndustry" class="meta-sub">—</span>
+              <span id="stockDate" class="meta-sub">—</span>
+            </div>
+            <div class="hero-price-inline">
+              <span id="heroPrice" class="hero-price num">—</span>
+              <span id="heroChange" class="hero-change num">—</span>
+            </div>
+          </div>
+
+          <div class="verdict-bar">
+            <span id="sigPill" class="signal-pill">—</span>
+            <span id="sigScore" class="score-chip num">—</span>
+            <span id="actionText" class="action-inline">—</span>
+            <div class="levels-inline num">
+              <span class="lvl-chip">壓 <strong id="lvlRes" class="tw-up">—</strong></span>
+              <span class="lvl-chip">中 <strong id="lvlMid">—</strong></span>
+              <span class="lvl-chip">撐 <strong id="lvlSup" class="tw-down">—</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synchronized 4-Panel Chart Card (Direct On-Chart Analysis) -->
+        <div class="card chart-card">
+          <div class="chart-toolbar">
+            <div class="toolbar-group" role="group" aria-label="時間區間">
+              <button type="button" data-range="22" class="range-btn">1M</button>
+              <button type="button" data-range="60" class="range-btn active">3M</button>
+              <button type="button" data-range="120" class="range-btn">6M</button>
+              <button type="button" data-range="999" class="range-btn">全部</button>
+            </div>
+
+            <div class="toolbar-group">
+              <label class="toggle-chip"><input id="chkBB" type="checkbox" checked /> 布林</label>
+              <label class="toggle-chip"><input id="chkMA5" type="checkbox" checked /> MA5</label>
+              <label class="toggle-chip"><input id="chkMA20" type="checkbox" /> MA20</label>
+              <label class="toggle-chip"><input id="chkMA60" type="checkbox" checked /> MA60</label>
+            </div>
+
+            <select id="chipMode" class="chip-select" aria-label="籌碼圖模式">
+              <option value="foreign" selected>籌碼：外資買賣超 + 持股%</option>
+              <option value="total">籌碼：三大法人 + 持股%</option>
+              <option value="trust">籌碼：投信買賣超 + 持股%</option>
+            </select>
+          </div>
+
+          <div id="readout" class="crosshair-readout num">載入中…</div>
+
+          <div class="chart-stack">
+            <div class="chart-pane">
+              <div class="pane-label">
+                <span>日 K 線・布林通道 (20, 2)</span>
+                <span class="pane-legend">
+                  <span><i class="dot dot-bb"></i>布林</span>
+                  <span><i class="dot dot-ma5"></i>MA5</span>
+                  <span><i class="dot dot-ma60"></i>MA60</span>
+                </span>
+              </div>
+              <canvas id="priceCanvas" class="chart-canvas" height="296"></canvas>
+            </div>
+
+            <div class="chart-pane">
+              <div class="pane-label"><span>成交量（張）</span></div>
+              <canvas id="volumeCanvas" class="chart-canvas" height="68"></canvas>
+            </div>
+
+            <div class="chart-pane">
+              <div class="pane-label">
+                <span>KD 隨機指標 (9, 3, 3)</span>
+                <span class="pane-legend">
+                  <span><i class="dot dot-k"></i>K9</span>
+                  <span><i class="dot dot-d"></i>D9</span>
+                  <span>80超買 / 20超賣</span>
+                </span>
+              </div>
+              <canvas id="kdCanvas" class="chart-canvas" height="114"></canvas>
+            </div>
+
+            <div class="chart-pane">
+              <div class="pane-label">
+                <span id="chipTitle">外資買賣超（張）＆ 外資持股比例（%）</span>
+                <span class="pane-legend">
+                  <span><i class="dot dot-up"></i>買超</span>
+                  <span><i class="dot dot-down"></i>賣超</span>
+                  <span><i class="dot dot-hold"></i>外資持股%</span>
+                </span>
+              </div>
+              <canvas id="chipCanvas" class="chart-canvas" height="126"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Detailed Text & 10-Day Institutional Table -->
+        <details class="card details-card">
+          <summary class="details-summary">
+            <span>展開詳細文字解讀與近 10 日三大法人明細表</span>
+            <span id="chipTotals" class="chip-totals num"></span>
+          </summary>
+          <div class="details-body">
+            <div id="factorsGrid" class="factors-grid"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>日期</th>
+                    <th class="right">收盤</th>
+                    <th class="right">漲跌%</th>
+                    <th class="right">成交量</th>
+                    <th class="right">外資</th>
+                    <th class="right">投信</th>
+                    <th class="right">自營商</th>
+                    <th class="right">三大法人</th>
+                    <th class="right">外資持股%</th>
+                  </tr>
+                </thead>
+                <tbody id="chipTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <footer class="app-footer">
+          資料來源：FinMind（證交所 TWSE / 櫃買中心 TPEx）・採台股紅漲綠跌慣例・單位：張。本工具僅供技術籌碼分析參考，不構成投資建議。
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="./snapshot.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

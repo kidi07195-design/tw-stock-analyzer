@@ -1,0 +1,9 @@
+{
+  "name": "台股技術籌碼分析",
+  "short_name": "台股分析",
+  "description": "自訂台灣股票代號，開啟自動更新最新日 K 線、布林通道、KD 指標與外資籌碼分析",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#0f172a"
+}
