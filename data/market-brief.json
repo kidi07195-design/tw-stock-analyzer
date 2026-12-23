@@ -1,60 +1,60 @@
 {
-  "updatedAt": "2026-12-23T00:42:31.462Z",
+  "updatedAt": "2026-12-23T01:36:24.713Z",
   "latestSession": "pre",
   "pre": {
     "session": "pre",
     "sessionLabel": "盤前分析",
     "date": "2026-12-23",
-    "time": "08:42",
-    "updatedAt": "2026-12-23T00:42:31.462Z",
+    "time": "09:36",
+    "updatedAt": "2026-12-23T01:36:24.713Z",
     "engine": "gemini",
     "model": "gemini-3.8-flash",
     "outlook": "偏空震盪",
     "outlookSentiment": "down",
-    "headline": "美出口管制重創費半與台積ADR，台股開盤承壓測支撐",
-    "summary": "受美國晶片出口管制升級影響，費半重挫逾4.5%且台積電ADR跌逾3%，台指期夜盤已跌334點。外資單日提款158億元並集中調節權值股，加上台幣偏貶，短線大盤面臨回檔修正壓力。操作宜提防權值股波動，保留現金水位並留意抗跌個股表現。",
+    "headline": "費半重挫與外資擴大提款，台股回測38200點支撐",
+    "summary": "費半受晶片管制衝擊重挫失守萬點，加上外資提款逾百億與台幣走貶，壓抑台積電及AI權值股表現。預期短線大盤將在38200至38500點間弱勢震盪測試底部支撐。建議投資人保守觀望、控制持股水位，短線資金可留意逆勢抗跌之網通與利基型族群。",
     "bullCase": [
-      "台積電低接買盤湧現，跌幅收斂守穩重要技術均線",
-      "中小型題材股逆勢吸金，非半導體族群發揮撐盤效果"
+      "台積電ADR逆勢收紅，權值股早盤跌幅收斂",
+      "加權指數力守38200關卡，網通與題材族群輪動"
     ],
     "bearCase": [
-      "外資擴大賣超台積電與鴻海，引發大型權值股多殺多",
-      "台幣持續走貶破33.1元，加劇資金流出與回測壓力"
+      "費半跌幅擴大引發AI鏈賣壓，跌破38200關鍵支撐",
+      "外資持續提款且台幣貶破33.1元加劇資金撤出"
     ],
     "catalysts": [
       {
-        "topic": "晶片出口管制",
+        "topic": "半導體/AI",
         "sentiment": "down",
-        "impact": "美新規重擊AI與半導體供應鏈，費半急跌4.57%"
+        "impact": "晶片管制引發費半暴跌逾4%，權值電子全面承壓"
       },
       {
-        "topic": "台積電ADR與期貨",
+        "topic": "法人籌碼",
         "sentiment": "down",
-        "impact": "ADR跌逾3%且夜盤跌334點，加權開盤承壓"
+        "impact": "三大法人單日賣超近179億，削弱市場追價意願"
       },
       {
-        "topic": "外資籌碼與匯率",
+        "topic": "匯率資金",
         "sentiment": "down",
-        "impact": "外資單日賣超百億且台幣貶至33.08，資金面偏空"
+        "impact": "美元走強台幣貶至33.09，資金面短線偏緊"
       },
       {
-        "topic": "法人逆勢認養股",
+        "topic": "網通與軍工",
         "sentiment": "up",
-        "impact": "威剛、上銀等獲法人逆勢加碼，具短線避險吸金效益"
+        "impact": "資安、網通及無人機族群逆勢吸金，具防禦題材"
       }
     ],
     "watchPoints": [
-      "台積電與鴻海開盤跳空缺口幅度，以及大單承接意願",
-      "台指期開盤後是否回補夜盤334點跌幅，或低檔震盪加劇",
-      "台幣匯率能否守穩33.1關卡，避免外資提款賣壓擴大"
+      "觀察台積電能否在2120元附近止跌回穩以穩定軍心",
+      "留意加權指數在38200至38300點區間防守買盤力道",
+      "追蹤台幣匯率是否持續貶值，進而引發外資連續調節"
     ],
     "indices": [
       {
         "key": "twii",
         "label": "加權指數",
         "symbol": "^TWII",
-        "close": 39521,
-        "changePct": 2.82
+        "close": 38470,
+        "changePct": -2.66
       },
       {
         "key": "nasdaq",
@@ -74,22 +74,22 @@
         "key": "sp500",
         "label": "S&P 500",
         "symbol": "^GSPC",
-        "close": 7349,
-        "changePct": 0.66
+        "close": 7318,
+        "changePct": -0.42
       },
       {
         "key": "tsm",
         "label": "台積電 ADR",
         "symbol": "TSM",
-        "close": 347.09,
-        "changePct": -3.06
+        "close": 358.04,
+        "changePct": 0.84
       },
       {
         "key": "usdtwd",
         "label": "美元/台幣",
         "symbol": "TWD=X",
-        "close": 33.08,
-        "changePct": 0.2
+        "close": 33.09,
+        "changePct": 0.22
       }
     ],
     "instTotal": {
@@ -101,52 +101,52 @@
     },
     "news": [
       {
+        "title": "台股開盤》台積電領AI股下殺 指數跌逾460點",
+        "source": "自由財經",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlYnJsTUhwcGJPQzZiYnhMaVJmbGpDaVo4OFVVZVZSR2RUMkszU3ppQjQ3RUxRMk1sN3F1UGpWX2xhMFJKMXpUMEVlRGlRQ0FkVTdJdkpyNEtWSGQySXg40gFkQVVfeXFMT0NwN29CUEhnaFBqWHNqUS1yRkNQaTBSclVwb1Rmdl9odnRkWmdlTXowSkhOaXdOaVNBdi0zb21zX0E0UlhrVjEyd0F2emRzYmdxbWlkSUhGbnNuNWNzTnVLZWZadA?oc=5",
+        "pubDate": "Wed, 23 Dec 2026 01:06:58 GMT"
+      },
+      {
+        "title": "台股開低下跌122點！在38300區域間掙扎",
+        "source": "Yahoo股市",
+        "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOQ3pSOWE1UTFjZkFqYWdMREtMR0VvOG43MzM0Z25uQUxDTjRlb1VJeGpOQW9DUGRmanhlLXJvQXp6Qy1RMDdjeC04S3FUeUdULU9UaVZYc3d0clp4RENxS2RvTFFrNlpJb3NDNU5pMHprMjE0dG1aQ0JaZnU2c1M3Q0s5RlA3R25scGhaVGE1V2Nid0k2d2lGQWpWWEZYcW55SzZBTFZ6YTZadllmQUU5ZTBjdTk5SXI5eHctR3YtMXVza3BsSGU4S2ZnMHh3Yms3bUE0MzFZYzVQTXljdm5lU2tVWnhlY3hkVjA2T196bDByUTBzTXVVN0hGYVBucnlnUG5B?oc=5",
+        "pubDate": "Wed, 23 Dec 2026 01:18:45 GMT"
+      },
+      {
         "title": "台積電ADR挫跌3% 台指期夜盤下跌334點",
         "source": "UDN",
         "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9wX25CVjFaUWFRUm1JdU9rZWhyUFFFMTFBTGxtNkJFTlNfMl9PLXBxYWRPbFlFcXM0VWFiUl9oVEMtMFQ3TDVXTTBSN2pSXzN2?oc=5",
         "pubDate": "Tue, 22 Dec 2026 23:22:40 GMT"
       },
       {
-        "title": "台股殺逾2％還有人搶買！三大法人逆勢加碼15檔 威剛、上銀、達發全入列",
-        "source": "Yahoo股市",
-        "link": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxOcXdvYVJPYlFBLUE3LUlwZWJOb3p0UFBELTZwQjhUZHV4bWxDZ21aYlQ2dDRfWS0wVFlob2x3VEIzakJxMm1nS051T1lhdXU1N2kyNF9yTFVCcnZLQmo5SVd1MFlLNU1maEIyVW5TWk85aDUyU2xnQTh5NVhIM1UtQ095aHNldVFPLWsxYTJCZlNodlAxQ3piUVZraFdzZE5nZTE3ckRGZERZd0VRQ1dnNHNrczdwWnRSM2g3QS1OV0JVcTVYQVpDY2RGM29qc0hOSWVKelhqY0F2TEhKdHIwdzdjbnVfb2tMMngxMHZKRjRFVXNmMmtXZnFPRGVuQUxjeG1OcUY0VVVaZ2x5dG56MldPQ0NOS2Z5bkJZZlhROFl1REQwRVV3eld4VGxUbUUzR05PdlFTZ0hYVks5SW0zXzExSHNQUkxhNl93VjNjdTMxZlJXNDRlZ1kyRFVFMVh6ZnBHN0M0RVVRSXpU?oc=5",
-        "pubDate": "Tue, 22 Dec 2026 22:50:00 GMT"
+        "title": "晶片管制費半震盪失守萬點，台股資安、網通、 低軌衛星、無人機軍工、IPC及先進製程材料成主流｜豐雲學堂2026 年 12 月",
+        "source": "永豐金證券",
+        "link": "https://news.google.com/rss/articles/CBMi1ARBVV95cUxOd0p6ZFBGRjUtT0lnRVktX0ZvYmZvYy05TUQ5UG9GcDhqaEFiZ2xodnN6alVfQnpueDlNQXJWcUhfcm5nMVotOTJKU0dVOC1fVXVqN3hPVmk5eTBZQ3hMcDhfN2JRUEpDdk5PaDYxcDNpUGZOMEJ2UktJamdPN0hPY3cyMG0wdmp3TXN2MjkwYlNtdy1yZHMtM0Qtb3NjWUhhTmpSYXdFUFZncnRCSVVvOWgxUzNtcVNhN1JackdsZXNDLWwwckpUX3RfblVCcDNZa1czNmw3M3VuSFBzSngxRDJrZ1NOS1pBXy1lNE5ZaFRhVlFlczJHUktYZV9oSVNSNHpnYV9TYUpxY0dOZUhPWm1hc3RKQkotdTBKQVJlZjFETE9XUC1pN2w0NnBBbHpZU2FPQzUyaU5Qd0NXWjNhZ3I1VGV0YW1MVWQ4QWhyTHFMWGkyWUg4N21zNjB0NTJac2dKSjFfZjlkQ01IejM5VmdVcUx3SkgyTEp1ZWkteW5pYjM1VDRNeTlhNGhBVVU2ZDdxMVA0T25qYWRweGp1Nmp1ZnpxRHdsbDJHWWFRbkt5Tzg3M1EwbWxwWkpEUmI2ODRmbEdxOXNIR3poYllkUEc0dm5LMzZPRU0yaDVnUTBqOEVLTTZ1WVltZ0ZHVHF0cUJnVVlLU1lPS1JmWFZnWkt5ME5rbzVOUDBZUHJhLWFPc244c1hYSkVueHVnUm1tSnUzTGJNQU9SaGFXOXhlLVpUbnNZQTlMbTZFNXlfRE1GaTF1andybzRveUhtdG15RU8tQw?oc=5",
+        "pubDate": "Wed, 23 Dec 2026 01:07:30 GMT"
       },
       {
-        "title": "美股收盤》晶片管制法案衝擊！費半重挫4.57％ 台積電ADR跌逾3％",
-        "source": "自由財經",
-        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBKd2NxckRiUVhueG9ueHNuWGJwQldKUXFURWFwVERTOUdBa2xCSEN3YnF5QnhMTE4wR3Q3N0taQTdSQTI5VHlVeHptZGxMRTJ6cUJkSWpKZHVBMUZRZ2400gFkQVVfeXFMTXA0VEFUcmFCaVpEby1ubVQ1N09QM1FmaGN0ekNPZXBEaUZ3MmRNdDB2Y2pTbkJpWGktRWpkSDJ3dzUwMXV3RmZPbUlJS0tSU0kyWjkzM3JUQXYxUlg4RTZTdUl0Uw?oc=5",
-        "pubDate": "Tue, 22 Dec 2026 21:58:19 GMT"
-      },
-      {
-        "title": "台積電ADR挫3%台指期夜盤跌334點台股關注AI權值股| 證券",
-        "source": "中央社 CNA",
-        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fbVpVODVCV0hTblo1ODJkT0JsVGx6Q0psQTdfelR1NnpPNlBLOVFpbWI4T0hXdmhiVlFVSnNhUTJFRmRCTS0zVm1RcDJSdHlhSEN0dUo1V2ZWSUppYXc?oc=5",
-        "pubDate": "Tue, 22 Dec 2026 23:51:00 GMT"
-      },
-      {
-        "title": "《美股》出口管制重創AI股、費半 稀土股逆勢飆 - 頭條新聞 - 新聞",
-        "source": "MoneyDJ理財網",
-        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcGVaWXhhbVJmNnNzV09qWGlJQ3lvYUVTV01TdWljMmxWTUYxSG84aGZFd2Y4Q0NnNEFraFBVZjlVUF9PMUh4YnBnaVNqNmM1TGNYUlR1UDBUSWd0em5YZkFqMFVOZEdRMVNiOUhmUTIwZGdmTnc5cE5DeFZDZDJLRkFpM0VRMmo3OG4xcXp2UGl6QQ?oc=5",
-        "pubDate": "Tue, 22 Dec 2026 22:55:00 GMT"
-      },
-      {
-        "title": "謝金河：台股與輝達命運同步　揭露1台廠高層將退休",
+        "title": "台積電跌20元至2125　台股跌224點回測38400",
         "source": "ETtoday財經雲",
-        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBrb2xSbU5QOFVQb0FlNEwwRzA2bjhzdHpfMS00akNPWWstYUUyRFl5WW5JbnduMDNWdHFETU4xV3c5YkxycUhCdDRtUTQtcWEyQUHSAVBBVV95cUxQWkt6R3dKbzNKNjA4TTJxN0lUcVBtSVVTdlEwb2NkNjE1VlVubW5mcXJnMGxNV3FXdXE4SkpzNnhMRFVsVC1sTzFfWExUMjZmMg?oc=5",
-        "pubDate": "Tue, 22 Dec 2026 22:07:00 GMT"
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8yd2FxX0k4YWZUNFBsWUtrekJnb29lUXN2OTdIdlMtaXpQazdzWDE0Vzl2R29BdkJzVjluQnhvNDlycE82RjJmUlVObTUyYkRfQlHSAVBBVV95cUxPcXZ2US0wYXlOeUF2T29zTi1nNGtfaW50MVZtQnVBcVJDRVVJckpZYlRTcHNaWTdnNVZoNGg4N0Mzb042ZnE5cmFaRWtwSnM4Wg?oc=5",
+        "pubDate": "Wed, 23 Dec 2026 01:02:00 GMT"
       },
       {
-        "title": "【美股盤勢】出口禁令重擊，費半急殺逾4.5%（2026.12.23）",
-        "source": "CMoney投資網誌",
-        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSHgwT1BmekJIZlNZWkdCRHJnYXUxY21DOXN2ek1ha0FUSTBWVTA1cDd0YkMxS2x4cDR4RVI3VTgxWWZSQmg5a2RWR2RsZFdQQTdxNllaV2pSSUtFSnZJYzNld2xQNnFoaW50MDNlVjRjUlBaMkZ2ci1Rck1ndXZKZHlLc1FFM0F1a2NoUmp3?oc=5",
-        "pubDate": "Tue, 22 Dec 2026 23:02:19 GMT"
+        "title": "費半大跌拖累台股早盤走弱台積電下跌逾1％ 網通族群逆勢揚- 證券",
+        "source": "工商時報",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1sLXRQMFBNcWZzelpTSHpvSEpCaUNiQW5TdmQ0VDJvNHVlZ2hPcVBUSjljaUt2QzNTUzg4NHI5RGJkUTJQblVTRnFDX3g2RGNNWlYyeFZqVExnSnJuQWxV?oc=5",
+        "pubDate": "Wed, 23 Dec 2026 01:10:00 GMT"
       },
       {
-        "title": "〈台股盤前要聞〉台灣11月失業率3.31%連三降、外資轉賣158億元並砍台積電",
-        "source": "鉅亨網",
-        "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE90Wm1nQkQxX0psT211RExSWFZTRkYxMElBRVc2S3FsZnE0ZmJKaDZpMElleTNtRnhfZFFxOXBSck1rWk9KOGhxYy1NU1dMWlE?oc=5",
-        "pubDate": "Tue, 22 Dec 2026 21:11:32 GMT"
+        "title": "台積電跌30元 台股早盤挫逾400點力守38200點",
+        "source": "中央社 CNA",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1NRkxQMVVwTGxwa1VSQTUzcThkb3VnX1phdWxsQ0FKSWN0VGlzS2loZW9CYmtJMnVma2gyUFlqbVFQZVRrcHRvTl9fUXZNb0pvWHJpRDhkTnRwOGUxbHc?oc=5",
+        "pubDate": "Wed, 23 Dec 2026 01:19:00 GMT"
+      },
+      {
+        "title": "台股崩跌「這一檔」卻大漲！專家：黃仁勳願景正在發酵",
+        "source": "Yahoo股市",
+        "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNVWxsX3JwMmdxTHcyeGJ1QzJfVjRWN1dqWkJfOTZJVE9kSGxnNlhyRVowVV9pdW9yRDUwZC1oN3RMekRmcGRiUlNicTUzZmZEd1gwN3JrOG94Vld0UzJZcGNhTUNWSl8tWnFMTHY3YjlkOWkta0pxWEw1VjN0R1hzZ0xiUW9hNmFfOGRVLTE1a2tZZVpOd0o5ZHpVdXJWZnlUM201R3lXSVhfOUlXZU9HZTh6bmp3elBoU2J3M0Vmc2VIRTVnMk1mNi1TVWtONWYwS2VhaGplMl81Mmg5cmZ1S2d3ZzI?oc=5",
+        "pubDate": "Wed, 23 Dec 2026 00:05:28 GMT"
       }
     ]
   },
