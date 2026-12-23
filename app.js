@@ -4,11 +4,15 @@
   const WATCH_KEY = 'tw_stock_watchlist_v2';
   const THEME_KEY = 'tw_stock_theme_v2';
   const DIR_KEY = 'tw_stock_dir_v2';
+  const CACHE_PREFIX = 'tw_stock_cache_v1_';
+  const CACHE_TTL_MS = 20 * 60 * 1000;
   const DEFAULT_CODES = ['2330', '0050', '2317', '2454', '8069'];
 
   const state = {
     codes: loadSavedCodes(),
     stocks: new Map(),
+    loadingCodes: new Set(),
+    errors: new Map(),
     directory: Object.entries(SNAPSHOT).map(([k, v]) => ({ id: k, name: v.n, market: v.m, industry: v.i })),
     selected: null,
     rangeDays: 60,
@@ -16,7 +20,38 @@
     chipMode: 'foreign',
     hoverIdx: null,
     liveMode: null,
+    isRefreshing: false,
+    rateLimited: false,
   };
+
+  function readStockCache(code) {
+    try {
+      const raw = localStorage.getItem(CACHE_PREFIX + code);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.bars) || !parsed.bars.length) return null;
+      return parsed;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeStockCache(code, meta, bars) {
+    try {
+      const payload = JSON.stringify({ ts: Date.now(), meta, bars: bars.slice(-140) });
+      localStorage.setItem(CACHE_PREFIX + code, payload);
+    } catch (_) {
+      // Storage quota full: clear stale stock caches and retry once
+      try {
+        Object.keys(localStorage).forEach((k) => {
+          if (k.startsWith(CACHE_PREFIX) && !state.codes.includes(k.slice(CACHE_PREFIX.length))) {
+            localStorage.removeItem(k);
+          }
+        });
+        localStorage.setItem(CACHE_PREFIX + code, JSON.stringify({ ts: Date.now(), meta, bars: bars.slice(-120) }));
+      } catch (_) {}
+    }
+  }
 
   function loadSavedCodes() {
     try {
@@ -292,24 +327,37 @@
 
   async function fetchLiveFinMind(code) {
     const start = new Date(Date.now() - 240 * 86400000).toISOString().slice(0, 10);
-    const getDS = async (ds, withDate = true) => {
+    const getDS = async (ds, required = false) => {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 9000);
+      const t = setTimeout(() => ctrl.abort(), 8000);
       try {
-        const url = `${FINMIND}?dataset=${ds}&data_id=${encodeURIComponent(code)}${withDate ? `&start_date=${start}` : ''}`;
+        const url = `${FINMIND}?dataset=${ds}&data_id=${encodeURIComponent(code)}&start_date=${start}`;
         const res = await fetch(url, { signal: ctrl.signal });
+        if (res.status === 402 || res.status === 429) {
+          const e = new Error('FinMind 免費 API 達每小時請求上限');
+          e.isRateLimit = true;
+          throw e;
+        }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const j = await res.json();
+        if (j.status === 402 || j.status === 429) {
+          const e = new Error(j.msg || 'FinMind 免費 API 達每小時請求上限');
+          e.isRateLimit = true;
+          throw e;
+        }
         if (j.status !== 200 || !Array.isArray(j.data)) throw new Error(j.msg || 'API error');
         return j.data;
+      } catch (err) {
+        if (required || err.isRateLimit) throw err;
+        return [];
       } finally { clearTimeout(t); }
     };
 
-    const [pRows, iRows, hRows, infoRows] = await Promise.all([
+    // Only 3 requests per stock (directory already caches TaiwanStockInfo for 24h)
+    const [pRows, iRows, hRows] = await Promise.all([
       getDS('TaiwanStockPrice', true),
-      getDS('TaiwanStockInstitutionalInvestorsBuySell', true).catch(() => []),
-      getDS('TaiwanStockShareholding', true).catch(() => []),
-      getDS('TaiwanStockInfo', false).catch(() => []),
+      getDS('TaiwanStockInstitutionalInvestorsBuySell', false),
+      getDS('TaiwanStockShareholding', false),
     ]);
 
     if (!pRows.length) throw new Error(`找不到股票代號「${code}」的行情資料，請確認代號是否正確`);
@@ -339,32 +387,65 @@
       };
     });
 
-    const info = infoRows[0];
     const fromDir = state.directory.find(x => x.id === code);
     const snap = SNAPSHOT[code];
     const meta = {
       code,
-      name: info?.stock_name || hRows[0]?.stock_name || fromDir?.name || snap?.n || code,
-      market: info?.type === 'tpex' ? '上櫃' : fromDir?.market || snap?.m || '上市',
-      industry: info?.industry_category || fromDir?.industry || snap?.i || '台股',
+      name: hRows[0]?.stock_name || fromDir?.name || snap?.n || code,
+      market: fromDir?.market || snap?.m || '上市',
+      industry: fromDir?.industry || snap?.i || '台股',
     };
-    return analyze(meta, bars, 'FinMind 即時行情');
+    writeStockCache(code, meta, bars);
+    return analyze(meta, bars, 'FinMind 即時日線');
   }
 
-  async function loadStock(code) {
+  function hydrateFromLocal(code) {
+    const cached = readStockCache(code);
+    if (cached) {
+      const analyzed = analyze(cached.meta, cached.bars, '本機快取');
+      state.stocks.set(code, analyzed);
+      return { analyzed, fresh: Date.now() - cached.ts < CACHE_TTL_MS };
+    }
+    const fallback = expandSnapshot(code);
+    if (fallback) {
+      state.stocks.set(code, fallback);
+      return { analyzed: fallback, fresh: false };
+    }
+    return null;
+  }
+
+  async function loadStock(code, forceRefresh = false) {
+    if (!forceRefresh) {
+      const cached = readStockCache(code);
+      if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
+        const analyzed = analyze(cached.meta, cached.bars, 'FinMind 快取');
+        state.stocks.set(code, analyzed);
+        state.errors.delete(code);
+        if (!state.liveMode) state.liveMode = 'cache';
+        return analyzed;
+      }
+    }
+
+    state.loadingCodes.add(code);
+    state.errors.delete(code);
     try {
       const live = await fetchLiveFinMind(code);
       state.liveMode = 'live';
+      state.rateLimited = false;
       state.stocks.set(code, live);
+      state.errors.delete(code);
       return live;
     } catch (err) {
-      const fallback = expandSnapshot(code);
-      if (fallback) {
-        if (state.liveMode !== 'live') state.liveMode = 'snapshot';
-        state.stocks.set(code, fallback);
-        return fallback;
+      if (err.isRateLimit) state.rateLimited = true;
+      const local = hydrateFromLocal(code);
+      if (local) {
+        if (state.liveMode !== 'live') state.liveMode = err.isRateLimit ? 'rate_limit' : 'snapshot';
+        return local.analyzed;
       }
+      state.errors.set(code, err.isRateLimit ? 'API 額度暫滿' : (err.name === 'AbortError' ? '連線逾時' : err.message || '讀取失敗'));
       throw err;
+    } finally {
+      state.loadingCodes.delete(code);
     }
   }
 
@@ -381,14 +462,18 @@
     el.textContent = msg;
     el.className = `toast ${isErr ? 'error' : ''}`;
     clearTimeout(toastT);
-    toastT = setTimeout(() => el.classList.add('hidden'), 3800);
+    toastT = setTimeout(() => el.classList.add('hidden'), 4200);
   }
 
   function updateModeBadge() {
     const b = document.getElementById('modeBadge');
-    if (state.liveMode === 'live') {
-      const now = new Date().toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' });
-      b.textContent = `即時更新・${now}`;
+    const now = new Date().toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' });
+    if (state.rateLimited) {
+      b.textContent = `額度暫滿・快取`;
+    } else if (state.liveMode === 'live') {
+      b.textContent = `已更新・${now}`;
+    } else if (state.liveMode === 'cache') {
+      b.textContent = `快取就緒・${now}`;
     } else {
       b.textContent = '離線快照・2026-12-22';
     }
@@ -403,9 +488,18 @@
     }
     wrap.innerHTML = state.codes.map(code => {
       const st = state.stocks.get(code);
+      const isLoading = state.loadingCodes.has(code);
+      const errMsg = state.errors.get(code);
       const active = code === state.selected ? 'active' : '';
       if (!st) {
-        return `<div data-code="${code}" class="watch-item ${active}"><div class="watch-code num">${code} <span class="tw-muted" style="font-weight:400">更新中…</span></div></div>`;
+        const statusHtml = isLoading
+          ? '<span class="tw-muted" style="font-weight:400">更新中…</span>'
+          : `<span class="tw-up" style="font-weight:500">${errMsg || '讀取失敗'}・點此重試</span>`;
+        return `<div data-code="${code}" data-retry="${isLoading ? '' : '1'}" class="watch-item ${active}">
+          <button type="button" data-del="${code}" class="watch-del" title="移除 ${code}">×</button>
+          <div class="watch-top"><span class="watch-code num">${code}</span></div>
+          <div class="watch-mid" style="font-size:12px;">${statusHtml}</div>
+        </div>`;
       }
       const l = st.latest, f5 = st.chips.f5;
       return `<div data-code="${code}" class="watch-item ${active}">
@@ -423,13 +517,23 @@
         </div>
         <div class="watch-bot num">
           <span>KD ${l.k ?? '—'}/${l.d ?? '—'}</span>
-          <span class="${clsDir(f5)}">外5日 ${f5 != null ? fmtL(f5) + '張' : '—'}</span>
+          <span class="${clsDir(f5)}">${isLoading ? '同步中…' : `外5日 ${f5 != null ? fmtL(f5) + '張' : '—'}`}</span>
         </div>
       </div>`;
     }).join('');
 
     wrap.querySelectorAll('.watch-item').forEach(el => {
-      el.addEventListener('click', e => { if (!e.target.closest('.watch-del')) selectStock(el.dataset.code); });
+      el.addEventListener('click', e => {
+        if (e.target.closest('.watch-del')) return;
+        if (el.dataset.retry === '1') {
+          loadStock(el.dataset.code, true)
+            .then(() => { selectStock(el.dataset.code); updateModeBadge(); })
+            .catch(err => { renderWatchlist(); toast(err.message || '重試失敗', true); });
+          renderWatchlist();
+          return;
+        }
+        selectStock(el.dataset.code);
+      });
     });
     wrap.querySelectorAll('.watch-del').forEach(btn => {
       btn.addEventListener('click', e => { e.stopPropagation(); removeCode(btn.dataset.del); });
@@ -856,16 +960,84 @@
   }
 
   // --- Actions ---
-  async function refreshAll() {
+  async function refreshAll(forceRefresh = false) {
+    if (state.isRefreshing) return;
+    state.isRefreshing = true;
+    const btn = document.getElementById('refreshBtn');
     const icon = document.getElementById('refreshIcon');
+    btn.disabled = true;
     icon.classList.add('spinning');
+
+    // Step 1: Instant 0ms hydration from localStorage cache or embedded snapshot so UI never hangs
+    let anyHydrated = false;
+    for (const c of state.codes) {
+      if (!state.stocks.has(c)) {
+        const local = hydrateFromLocal(c);
+        if (local) anyHydrated = true;
+      }
+    }
+    if (!state.selected || !state.codes.includes(state.selected)) {
+      state.selected = state.codes[0] || null;
+    }
+    if (anyHydrated) {
+      if (!state.liveMode) state.liveMode = 'cache';
+      updateModeBadge();
+      renderDetail();
+    }
+
+    // Prioritize selected stock first, then remaining codes
+    const ordered = state.selected
+      ? [state.selected, ...state.codes.filter(c => c !== state.selected)]
+      : [...state.codes];
+
+    // Mark stocks that actually need a network fetch as loading
+    const toFetch = ordered.filter(c => {
+      if (forceRefresh) return true;
+      const cached = readStockCache(c);
+      return !cached || Date.now() - cached.ts >= CACHE_TTL_MS;
+    });
+    toFetch.forEach(c => state.loadingCodes.add(c));
     renderWatchlist();
-    await Promise.allSettled(state.codes.map(c => loadStock(c)));
-    icon.classList.remove('spinning');
-    updateModeBadge();
-    if (!state.selected || !state.codes.includes(state.selected)) state.selected = state.codes[0] || null;
-    renderWatchlist();
-    renderDetail();
+
+    // Step 2: Controlled concurrency (2 at a time) + progressive UI updates + rate-limit short-circuit
+    let hitRateLimit = false;
+    let idx = 0;
+    const worker = async () => {
+      while (idx < toFetch.length) {
+        const code = toFetch[idx++];
+        if (hitRateLimit) {
+          state.loadingCodes.delete(code);
+          if (!state.stocks.has(code)) {
+            hydrateFromLocal(code);
+            if (!state.stocks.has(code)) state.errors.set(code, 'API 額度暫滿');
+          }
+          renderWatchlist();
+          continue;
+        }
+        try {
+          await loadStock(code, forceRefresh);
+        } catch (err) {
+          if (err && err.isRateLimit) hitRateLimit = true;
+        }
+        renderWatchlist();
+        if (code === state.selected) renderDetail();
+      }
+    };
+
+    try {
+      await Promise.all([worker(), worker()]);
+    } finally {
+      state.loadingCodes.clear();
+      state.isRefreshing = false;
+      btn.disabled = false;
+      icon.classList.remove('spinning');
+      updateModeBadge();
+      renderWatchlist();
+      renderDetail();
+      if (hitRateLimit) {
+        toast('FinMind 免費 API 暫達每小時上限，已自動改顯示快取資料，稍後將自動恢復', true);
+      }
+    }
   }
 
   function selectStock(code) {
@@ -884,7 +1056,7 @@
     const btn = document.getElementById('addBtn');
     btn.disabled = true; btn.textContent = '抓取中…';
     try {
-      const st = await loadStock(code);
+      const st = await loadStock(code, false);
       if (!state.codes.includes(code)) {
         state.codes.unshift(code);
         saveCodes();
@@ -905,6 +1077,8 @@
 
   function removeCode(code) {
     state.codes = state.codes.filter(c => c !== code);
+    state.errors.delete(code);
+    state.loadingCodes.delete(code);
     saveCodes();
     if (state.selected === code) state.selected = state.codes[0] || null;
     renderWatchlist();
@@ -940,7 +1114,7 @@
   inp.addEventListener('focus', () => showDropdown(inp.value));
   inp.addEventListener('input', () => showDropdown(inp.value));
   document.addEventListener('click', e => { if (!e.target.closest('.search-box')) document.getElementById('quickDrop').classList.add('hidden'); });
-  document.getElementById('refreshBtn').addEventListener('click', refreshAll);
+  document.getElementById('refreshBtn').addEventListener('click', () => refreshAll(true));
 
   document.querySelectorAll('.range-btn').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.range-btn').forEach(x => x.classList.remove('active'));
