@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-23T00:22:18.980Z",
+  "updatedAt": "2026-12-23T00:37:11.651Z",
   "latestSession": "pre",
   "pre": {
     "session": "pre",
     "sessionLabel": "盤前分析",
     "date": "2026-12-23",
-    "time": "08:22",
-    "updatedAt": "2026-12-23T00:22:18.980Z",
+    "time": "08:37",
+    "updatedAt": "2026-12-23T00:37:11.651Z",
     "engine": "rule_fallback",
     "model": "rule-engine-v1",
     "outlook": "偏空",
@@ -34,8 +34,8 @@
       },
       {
         "topic": "即時新聞風向",
-        "sentiment": "down",
-        "impact": "【1223台股盤前】週五台美股休市！盤中衝高走低跌853"
+        "sentiment": "neutral",
+        "impact": "台積電ADR挫跌3% 台指期夜盤下跌334點"
       }
     ],
     "watchPoints": [
@@ -84,7 +84,7 @@
         "label": "美元/台幣",
         "symbol": "TWD=X",
         "close": 33.08,
-        "changePct": 0.19
+        "changePct": 0.2
       }
     ],
     "instTotal": {
@@ -96,10 +96,10 @@
     },
     "news": [
       {
-        "title": "【1223台股盤前】週五台美股休市！盤中衝高走低跌853點、明晚美PCE與GDP登場，主本比鎖定【東捷資訊】【啟碁】【安碁資訊】｜豐雲學堂2026 年 12 月",
-        "source": "永豐金證券",
-        "link": "https://news.google.com/rss/articles/CBMiggVBVV95cUxPM1RlTEZ4a2U4MnVLOHZSQWNIMXdJdTRGVEJ6MTNZRER3WExxTHVZQUVKUkVlaWptcUhQTjkzb2FhM29wOG5Za3RIT0hCcjhuejAzTE1fZm10NmFzUHVwVGh0bnA0OHo5cW9YeGh6OU5zU3Etc2FQTXBUM1A4YjdhZlVpazFJeTFLcHhLMWt3RTlyOFprNk1qSUZGVjZIZzlFM0FpLVN0WG9Mc0FZd0h3V1FVcjlRNkVLZVh2VkZydVRVV3pUZ1RGQm9Nd1FVRG5uLVo2QUZ3VkdyNHRLc1hwZk1GbXpqbDBiZGdUY0thSDJHSTBEMFNyTjRfcWpMXzJ4WHhKcjE4d25ScUdydUNNWldaUFhuMnZ1VVJEMTNuSUhzcElmS0FSSU4wYU5QNmlQZ3V4YzctQnpZMWg2T1E5czNvUjBmSTBTdTZpTnc4MzRmcGZ5UkdjUm9mTEcwNUNrRzNlaVNhSnNNZmZRTmNZQnFZX0JOTk1vZnRGREdBa0tja0phTkJjU2JSMzZVU2ZOSHJNcU1Kb1NWVTNvTzE5OWw3TEFjVGZBa0tTY0tzVVp5RmU5aVFOLU9xcGxSbjBzcnBHNUFvVENUaU9YeTVBNEpwbDh0RW9MS29FQndGNEt2bEJGNC1LdnkydzN0NFVyS1EzLUp3akJnWVlZeXdBNWdVNmU3cmcyaURSMDhRcjhzQjNLbHEtTDZHUmlqWGJvM0RnLU1DaklkTS1ROXJaaWRZcVQ1eF93aUhXbndpVGxNYkFtSGVOMVo3cWlMa01fYnBocU5yaTY3c2pyc0pTcERWQ0RmbnBQdmY1ZHVXdUpoXy1NUFhxZ3hjcUNPYXJ0MXc?oc=5",
-        "pubDate": "Wed, 23 Dec 2026 00:08:26 GMT"
+        "title": "台積電ADR挫跌3% 台指期夜盤下跌334點",
+        "source": "UDN",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9wX25CVjFaUWFRUm1JdU9rZWhyUFFFMTFBTGxtNkJFTlNfMl9PLXBxYWRPbFlFcXM0VWFiUl9oVEMtMFQ3TDVXTTBSN2pSXzN2?oc=5",
+        "pubDate": "Tue, 22 Dec 2026 23:22:40 GMT"
       },
       {
         "title": "台股殺逾2％還有人搶買！三大法人逆勢加碼15檔 威剛、上銀、達發全入列",
@@ -112,12 +112,6 @@
         "source": "自由財經",
         "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBKd2NxckRiUVhueG9ueHNuWGJwQldKUXFURWFwVERTOUdBa2xCSEN3YnF5QnhMTE4wR3Q3N0taQTdSQTI5VHlVeHptZGxMRTJ6cUJkSWpKZHVBMUZRZ2400gFkQVVfeXFMTXA0VEFUcmFCaVpEby1ubVQ1N09QM1FmaGN0ekNPZXBEaUZ3MmRNdDB2Y2pTbkJpWGktRWpkSDJ3dzUwMXV3RmZPbUlJS0tSU0kyWjkzM3JUQXYxUlg4RTZTdUl0Uw?oc=5",
         "pubDate": "Tue, 22 Dec 2026 21:58:19 GMT"
-      },
-      {
-        "title": "台積電ADR挫跌3% 台指期夜盤下跌334點",
-        "source": "UDN",
-        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9wX25CVjFaUWFRUm1JdU9rZWhyUFFFMTFBTGxtNkJFTlNfMl9PLXBxYWRPbFlFcXM0VWFiUl9oVEMtMFQ3TDVXTTBSN2pSXzN2?oc=5",
-        "pubDate": "Tue, 22 Dec 2026 23:22:40 GMT"
       },
       {
         "title": "台積電ADR挫3%台指期夜盤跌334點台股關注AI權值股| 證券",
@@ -142,6 +136,12 @@
         "source": "CMoney投資網誌",
         "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSHgwT1BmekJIZlNZWkdCRHJnYXUxY21DOXN2ek1ha0FUSTBWVTA1cDd0YkMxS2x4cDR4RVI3VTgxWWZSQmg5a2RWR2RsZFdQQTdxNllaV2pSSUtFSnZJYzNld2xQNnFoaW50MDNlVjRjUlBaMkZ2ci1Rck1ndXZKZHlLc1FFM0F1a2NoUmp3?oc=5",
         "pubDate": "Tue, 22 Dec 2026 23:02:19 GMT"
+      },
+      {
+        "title": "〈台股盤前要聞〉台灣11月失業率3.31%連三降、外資轉賣158億元並砍台積電",
+        "source": "鉅亨網",
+        "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE90Wm1nQkQxX0psT211RExSWFZTRkYxMElBRVc2S3FsZnE0ZmJKaDZpMElleTNtRnhfZFFxOXBSck1rWk9KOGhxYy1NU1dMWlE?oc=5",
+        "pubDate": "Tue, 22 Dec 2026 21:11:32 GMT"
       }
     ]
   },
