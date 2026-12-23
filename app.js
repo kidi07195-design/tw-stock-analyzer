@@ -534,12 +534,23 @@
     };
   }
 
+  const CANVAS_HEIGHTS = {
+    priceCanvas: 296,
+    volumeCanvas: 68,
+    kdCanvas: 114,
+    chipCanvas: 126,
+  };
+
   function prepCanvas(id) {
     const el = document.getElementById(id);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(260, Math.floor(el.getBoundingClientRect().width));
-    const h = Number(el.getAttribute('height')) || 200;
-    if (el.width !== w * dpr || el.height !== h * dpr) { el.width = w * dpr; el.height = h * dpr; }
+    const rect = el.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width || el.clientWidth || 320));
+    const h = CANVAS_HEIGHTS[id] || 200;
+    const targetW = Math.round(w * dpr);
+    const targetH = Math.round(h * dpr);
+    if (el.width !== targetW) el.width = targetW;
+    if (el.height !== targetH) el.height = targetH;
     const ctx = el.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
@@ -954,22 +965,59 @@
     drawAllCharts();
   });
 
+  let rafDrawId = null;
+  function scheduleDraw() {
+    if (rafDrawId !== null) return;
+    rafDrawId = requestAnimationFrame(() => {
+      rafDrawId = null;
+      drawAllCharts();
+    });
+  }
+
   ['priceCanvas', 'volumeCanvas', 'kdCanvas', 'chipCanvas'].forEach(id => {
     const el = document.getElementById(id);
     const handleX = cx => {
       const slice = getSlice(); if (!slice.length) return;
       const rect = el.getBoundingClientRect();
+      if (rect.width <= 0) return;
       const r = Math.max(0, Math.min(0.9999, (cx - rect.left - PAD.l) / Math.max(1, rect.width - PAD.l - PAD.r)));
       const idx = Math.floor(r * slice.length);
-      if (idx !== state.hoverIdx) { state.hoverIdx = idx; updateReadout(idx); drawAllCharts(); }
+      if (idx !== state.hoverIdx) { state.hoverIdx = idx; updateReadout(idx); scheduleDraw(); }
     };
     el.addEventListener('mousemove', e => handleX(e.clientX));
-    el.addEventListener('mouseleave', () => { state.hoverIdx = null; updateReadout(null); drawAllCharts(); });
-    el.addEventListener('touchmove', e => { if (e.touches[0]) handleX(e.touches[0].clientX); }, { passive: true });
+    el.addEventListener('mouseleave', () => { state.hoverIdx = null; updateReadout(null); scheduleDraw(); });
+
+    let touchStartX = 0, touchStartY = 0, touchMode = null;
+    el.addEventListener('touchstart', e => {
+      if (!e.touches || !e.touches[0]) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchMode = null;
+      handleX(touchStartX);
+    }, { passive: true });
+    el.addEventListener('touchmove', e => {
+      if (!e.touches || !e.touches[0]) return;
+      const dx = Math.abs(e.touches[0].clientX - touchStartX);
+      const dy = Math.abs(e.touches[0].clientY - touchStartY);
+      if (touchMode === null && (dx > 6 || dy > 6)) {
+        touchMode = dx >= dy ? 'scrub' : 'scroll';
+      }
+      if (touchMode === 'scrub') {
+        handleX(e.touches[0].clientX);
+      }
+    }, { passive: true });
+    el.addEventListener('touchend', () => { touchMode = null; }, { passive: true });
+    el.addEventListener('touchcancel', () => { touchMode = null; }, { passive: true });
   });
 
   let rT = null;
-  window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(drawAllCharts, 90); });
+  let lastWinW = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === lastWinW) return;
+    lastWinW = window.innerWidth;
+    clearTimeout(rT);
+    rT = setTimeout(drawAllCharts, 100);
+  });
 
   initTheme();
   loadStockDirectory();
