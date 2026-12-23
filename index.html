@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' fill='%23ffffff'%3ETW%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <header class="topbar">
@@ -47,6 +47,56 @@
   </header>
 
   <div id="toast" class="toast hidden" role="alert"></div>
+
+  <!-- Compact Collapsible Pre/Post-Market AI Brief Strip -->
+  <section id="briefSection" class="brief-shell hidden" aria-label="每日盤前盤後 AI 盤勢分析">
+    <button id="briefToggleBtn" type="button" class="brief-bar" aria-expanded="false">
+      <span id="briefSessionTag" class="brief-session-tag">盤前分析</span>
+      <span id="briefOutlookPill" class="signal-pill pill-neutral">—</span>
+      <span id="briefHeadline" class="brief-headline">載入每日盤勢研報中…</span>
+      <span id="briefMiniIndices" class="brief-mini-indices num"></span>
+      <span id="briefChevron" class="brief-chevron">展開盤勢 ▾</span>
+    </button>
+
+    <div id="briefDrawer" class="brief-drawer hidden">
+      <div class="brief-drawer-head">
+        <div class="brief-tabs">
+          <button type="button" id="briefTabPre" class="brief-tab">盤前分析</button>
+          <button type="button" id="briefTabPost" class="brief-tab">盤後復盤</button>
+        </div>
+        <div class="brief-meta">
+          <span id="briefEngineBadge" class="brief-engine">—</span>
+          <span id="briefUpdatedMeta" class="num">—</span>
+        </div>
+      </div>
+
+      <div id="briefIndicesGrid" class="brief-indices-grid num"></div>
+      <p id="briefSummary" class="brief-summary">—</p>
+
+      <div class="brief-scenarios">
+        <div class="brief-box">
+          <div class="brief-box-title tw-up">偏多劇本・轉強條件</div>
+          <ul id="briefBullList" class="brief-list"></ul>
+        </div>
+        <div class="brief-box">
+          <div class="brief-box-title tw-down">偏空風險・防守警戒</div>
+          <ul id="briefBearList" class="brief-list"></ul>
+        </div>
+      </div>
+
+      <div class="brief-subgrid">
+        <div class="brief-box">
+          <div class="brief-box-title">新聞與族群催化劑</div>
+          <div id="briefCatalysts" class="brief-catalysts"></div>
+        </div>
+        <div class="brief-box">
+          <div class="brief-box-title">焦點新聞來源與觀察重點</div>
+          <ul id="briefWatchList" class="brief-list compact"></ul>
+          <div id="briefNewsList" class="brief-news-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <main class="workspace">
     <aside class="watchlist-panel" aria-label="自選觀察清單">
@@ -202,6 +252,6 @@
   </main>
 
   <script src="./snapshot.js"></script>
-  <script src="./app.js?v=2"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>

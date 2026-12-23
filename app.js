@@ -1019,7 +1019,117 @@
     rT = setTimeout(drawAllCharts, 100);
   });
 
+  // --- Daily Pre/Post-Market AI Brief ---
+  const briefState = { data: null, activeSession: 'pre', open: false };
+
+  function escapeHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderMarketBrief() {
+    const sec = document.getElementById('briefSection');
+    const data = briefState.data;
+    if (!data || (!data.pre && !data.post)) {
+      sec.classList.add('hidden');
+      return;
+    }
+    sec.classList.remove('hidden');
+
+    const b = data[briefState.activeSession] || data[data.latestSession] || data.pre || data.post;
+    if (!b) return;
+
+    document.getElementById('briefSessionTag').textContent = `${b.sessionLabel} ${b.date.slice(5)}`;
+    const pill = document.getElementById('briefOutlookPill');
+    pill.textContent = b.outlook;
+    pill.className = `signal-pill ${pillCls(b.outlookSentiment)}`;
+    document.getElementById('briefHeadline').textContent = b.headline;
+
+    const byKey = Object.fromEntries((b.indices || []).map(x => [x.key, x]));
+    const miniItems = [byKey.twii, byKey.sox, byKey.tsm].filter(x => x && x.changePct != null);
+    document.getElementById('briefMiniIndices').innerHTML = miniItems
+      .map(x => `<span>${x.label.replace('費城半導體', '費半').replace('台積電 ADR', 'ADR')} <strong class="${clsDir(x.changePct)}">${fmtS(x.changePct)}%</strong></span>`)
+      .join('');
+
+    const tabPre = document.getElementById('briefTabPre');
+    const tabPost = document.getElementById('briefTabPost');
+    tabPre.disabled = !data.pre;
+    tabPost.disabled = !data.post;
+    tabPre.classList.toggle('active', b.session === 'pre');
+    tabPost.classList.toggle('active', b.session === 'post');
+
+    document.getElementById('briefEngineBadge').textContent =
+      b.engine === 'gemini' ? `Gemini AI 研報` : '規則摘要（設定 GEMINI_API_KEY 升級 AI）';
+    document.getElementById('briefUpdatedMeta').textContent = `更新 ${b.date} ${b.time} (台灣時間)`;
+
+    // Indices + TAIEX Institutional Total
+    const idxCards = (b.indices || []).map(x => `
+      <div class="brief-idx-card">
+        <div class="brief-idx-label">${escapeHtml(x.label)}</div>
+        <div class="brief-idx-val">${x.close != null ? Number(x.close).toLocaleString('en-US') : '—'}</div>
+        <div class="brief-idx-pct ${clsDir(x.changePct)}">${x.changePct != null ? fmtS(x.changePct) + '%' : '—'}</div>
+      </div>`);
+    if (b.instTotal) {
+      const fb = b.instTotal.foreignBillion;
+      idxCards.push(`
+        <div class="brief-idx-card">
+          <div class="brief-idx-label">大盤外資 (${b.instTotal.date.slice(5)})</div>
+          <div class="brief-idx-val ${clsDir(fb)}">${fb >= 0 ? '+' : ''}${fb}億</div>
+          <div class="brief-idx-pct ${clsDir(b.instTotal.totalBillion)}">三大 ${b.instTotal.totalBillion >= 0 ? '+' : ''}${b.instTotal.totalBillion}億</div>
+        </div>`);
+    }
+    document.getElementById('briefIndicesGrid').innerHTML = idxCards.join('');
+
+    document.getElementById('briefSummary').textContent = b.summary;
+    document.getElementById('briefBullList').innerHTML = (b.bullCase || []).map(t => `<li>${escapeHtml(t)}</li>`).join('');
+    document.getElementById('briefBearList').innerHTML = (b.bearCase || []).map(t => `<li>${escapeHtml(t)}</li>`).join('');
+
+    document.getElementById('briefCatalysts').innerHTML = (b.catalysts || []).map(c => `
+      <div class="brief-cat-row">
+        <span class="signal-pill ${pillCls(c.sentiment)}">${escapeHtml(c.topic)}</span>
+        <span>${escapeHtml(c.impact)}</span>
+      </div>`).join('');
+
+    document.getElementById('briefWatchList').innerHTML = (b.watchPoints || []).map(t => `<li>${escapeHtml(t)}</li>`).join('');
+    document.getElementById('briefNewsList').innerHTML = (b.news || []).slice(0, 6).map(n => `
+      <a class="brief-news-link" href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer">
+        <span class="brief-news-src">[${escapeHtml(n.source)}]</span>
+        <span>${escapeHtml(n.title)}</span>
+      </a>`).join('');
+  }
+
+  async function loadMarketBrief() {
+    try {
+      const res = await fetch(`./data/market-brief.json?t=${Date.now()}`);
+      if (!res.ok) return;
+      const json = await res.json();
+      briefState.data = json;
+      briefState.activeSession = json.latestSession || (json.pre ? 'pre' : 'post');
+      renderMarketBrief();
+    } catch (_) {}
+  }
+
+  document.getElementById('briefToggleBtn').addEventListener('click', () => {
+    briefState.open = !briefState.open;
+    document.getElementById('briefDrawer').classList.toggle('hidden', !briefState.open);
+    document.getElementById('briefToggleBtn').setAttribute('aria-expanded', String(briefState.open));
+    document.getElementById('briefChevron').textContent = briefState.open ? '收合盤勢 ▴' : '展開盤勢 ▾';
+  });
+
+  document.getElementById('briefTabPre').addEventListener('click', () => {
+    if (briefState.data?.pre) { briefState.activeSession = 'pre'; renderMarketBrief(); }
+  });
+  document.getElementById('briefTabPost').addEventListener('click', () => {
+    if (briefState.data?.post) { briefState.activeSession = 'post'; renderMarketBrief(); }
+  });
+
+  document.getElementById('refreshBtn').addEventListener('click', loadMarketBrief);
+
   initTheme();
   loadStockDirectory();
+  loadMarketBrief();
   refreshAll();
 })();

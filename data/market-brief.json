@@ -1,0 +1,149 @@
+{
+  "updatedAt": "2026-12-23T00:22:18.980Z",
+  "latestSession": "pre",
+  "pre": {
+    "session": "pre",
+    "sessionLabel": "盤前分析",
+    "date": "2026-12-23",
+    "time": "08:22",
+    "updatedAt": "2026-12-23T00:22:18.980Z",
+    "engine": "rule_fallback",
+    "model": "rule-engine-v1",
+    "outlook": "偏空",
+    "outlookSentiment": "down",
+    "headline": "費半 -4.57%、台積ADR -3.06%，短線聚焦電子權值表態",
+    "summary": "前夜費城半導體 -4.57%、台積電 ADR -3.06%、NASDAQ -1.08%。最近交易日大盤外資 賣超 158.1 億元、三大法人合計 -178.6 億元。開盤建議先觀察權值電子與半導體族群承接力道，留意跳空缺口與布林中軌支撐。",
+    "bullCase": [
+      "台積電與權值股迅速收斂跌幅並站回短期均線／布林中軌",
+      "外資現貨賣壓縮減或轉買，搭配成交量溫和放大"
+    ],
+    "bearCase": [
+      "費半弱勢拖累半導體開低走低，量增跌破關鍵支撐",
+      "美元走強台幣偏貶且外資連續大額提款權值股"
+    ],
+    "catalysts": [
+      {
+        "topic": "費半與台積電 ADR",
+        "sentiment": "down",
+        "impact": "費半 -4.57%、台積電 ADR -3.06%，直接牽動台股半導體開盤氣氛"
+      },
+      {
+        "topic": "大盤法人籌碼",
+        "sentiment": "down",
+        "impact": "外資 -158.1 億、投信 -20.6 億"
+      },
+      {
+        "topic": "即時新聞風向",
+        "sentiment": "down",
+        "impact": "【1223台股盤前】週五台美股休市！盤中衝高走低跌853"
+      }
+    ],
+    "watchPoints": [
+      "觀察開盤前 30 分鐘預估量能與台積電開盤位置",
+      "檢視自選股 KD 是否出現黃金／死亡交叉與布林帶寬變化",
+      "追蹤盤後外資期現貨同步動向確認趨勢延續性"
+    ],
+    "indices": [
+      {
+        "key": "twii",
+        "label": "加權指數",
+        "symbol": "^TWII",
+        "close": 39521,
+        "changePct": 2.82
+      },
+      {
+        "key": "nasdaq",
+        "label": "NASDAQ",
+        "symbol": "^IXIC",
+        "close": 24746,
+        "changePct": -1.08
+      },
+      {
+        "key": "sox",
+        "label": "費城半導體",
+        "symbol": "^SOX",
+        "close": 9663,
+        "changePct": -4.57
+      },
+      {
+        "key": "sp500",
+        "label": "S&P 500",
+        "symbol": "^GSPC",
+        "close": 7349,
+        "changePct": 0.66
+      },
+      {
+        "key": "tsm",
+        "label": "台積電 ADR",
+        "symbol": "TSM",
+        "close": 347.09,
+        "changePct": -3.06
+      },
+      {
+        "key": "usdtwd",
+        "label": "美元/台幣",
+        "symbol": "TWD=X",
+        "close": 33.08,
+        "changePct": 0.19
+      }
+    ],
+    "instTotal": {
+      "date": "2026-12-22",
+      "foreignBillion": -158.1,
+      "trustBillion": -20.6,
+      "dealerBillion": 0.1,
+      "totalBillion": -178.6
+    },
+    "news": [
+      {
+        "title": "【1223台股盤前】週五台美股休市！盤中衝高走低跌853點、明晚美PCE與GDP登場，主本比鎖定【東捷資訊】【啟碁】【安碁資訊】｜豐雲學堂2026 年 12 月",
+        "source": "永豐金證券",
+        "link": "https://news.google.com/rss/articles/CBMiggVBVV95cUxPM1RlTEZ4a2U4MnVLOHZSQWNIMXdJdTRGVEJ6MTNZRER3WExxTHVZQUVKUkVlaWptcUhQTjkzb2FhM29wOG5Za3RIT0hCcjhuejAzTE1fZm10NmFzUHVwVGh0bnA0OHo5cW9YeGh6OU5zU3Etc2FQTXBUM1A4YjdhZlVpazFJeTFLcHhLMWt3RTlyOFprNk1qSUZGVjZIZzlFM0FpLVN0WG9Mc0FZd0h3V1FVcjlRNkVLZVh2VkZydVRVV3pUZ1RGQm9Nd1FVRG5uLVo2QUZ3VkdyNHRLc1hwZk1GbXpqbDBiZGdUY0thSDJHSTBEMFNyTjRfcWpMXzJ4WHhKcjE4d25ScUdydUNNWldaUFhuMnZ1VVJEMTNuSUhzcElmS0FSSU4wYU5QNmlQZ3V4YzctQnpZMWg2T1E5czNvUjBmSTBTdTZpTnc4MzRmcGZ5UkdjUm9mTEcwNUNrRzNlaVNhSnNNZmZRTmNZQnFZX0JOTk1vZnRGREdBa0tja0phTkJjU2JSMzZVU2ZOSHJNcU1Kb1NWVTNvTzE5OWw3TEFjVGZBa0tTY0tzVVp5RmU5aVFOLU9xcGxSbjBzcnBHNUFvVENUaU9YeTVBNEpwbDh0RW9MS29FQndGNEt2bEJGNC1LdnkydzN0NFVyS1EzLUp3akJnWVlZeXdBNWdVNmU3cmcyaURSMDhRcjhzQjNLbHEtTDZHUmlqWGJvM0RnLU1DaklkTS1ROXJaaWRZcVQ1eF93aUhXbndpVGxNYkFtSGVOMVo3cWlMa01fYnBocU5yaTY3c2pyc0pTcERWQ0RmbnBQdmY1ZHVXdUpoXy1NUFhxZ3hjcUNPYXJ0MXc?oc=5",
+        "pubDate": "Wed, 23 Dec 2026 00:08:26 GMT"
+      },
+      {
+        "title": "台股殺逾2％還有人搶買！三大法人逆勢加碼15檔 威剛、上銀、達發全入列",
+        "source": "Yahoo股市",
+        "link": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxOcXdvYVJPYlFBLUE3LUlwZWJOb3p0UFBELTZwQjhUZHV4bWxDZ21aYlQ2dDRfWS0wVFlob2x3VEIzakJxMm1nS051T1lhdXU1N2kyNF9yTFVCcnZLQmo5SVd1MFlLNU1maEIyVW5TWk85aDUyU2xnQTh5NVhIM1UtQ095aHNldVFPLWsxYTJCZlNodlAxQ3piUVZraFdzZE5nZTE3ckRGZERZd0VRQ1dnNHNrczdwWnRSM2g3QS1OV0JVcTVYQVpDY2RGM29qc0hOSWVKelhqY0F2TEhKdHIwdzdjbnVfb2tMMngxMHZKRjRFVXNmMmtXZnFPRGVuQUxjeG1OcUY0VVVaZ2x5dG56MldPQ0NOS2Z5bkJZZlhROFl1REQwRVV3eld4VGxUbUUzR05PdlFTZ0hYVks5SW0zXzExSHNQUkxhNl93VjNjdTMxZlJXNDRlZ1kyRFVFMVh6ZnBHN0M0RVVRSXpU?oc=5",
+        "pubDate": "Tue, 22 Dec 2026 22:50:00 GMT"
+      },
+      {
+        "title": "美股收盤》晶片管制法案衝擊！費半重挫4.57％ 台積電ADR跌逾3％",
+        "source": "自由財經",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBKd2NxckRiUVhueG9ueHNuWGJwQldKUXFURWFwVERTOUdBa2xCSEN3YnF5QnhMTE4wR3Q3N0taQTdSQTI5VHlVeHptZGxMRTJ6cUJkSWpKZHVBMUZRZ2400gFkQVVfeXFMTXA0VEFUcmFCaVpEby1ubVQ1N09QM1FmaGN0ekNPZXBEaUZ3MmRNdDB2Y2pTbkJpWGktRWpkSDJ3dzUwMXV3RmZPbUlJS0tSU0kyWjkzM3JUQXYxUlg4RTZTdUl0Uw?oc=5",
+        "pubDate": "Tue, 22 Dec 2026 21:58:19 GMT"
+      },
+      {
+        "title": "台積電ADR挫跌3% 台指期夜盤下跌334點",
+        "source": "UDN",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9wX25CVjFaUWFRUm1JdU9rZWhyUFFFMTFBTGxtNkJFTlNfMl9PLXBxYWRPbFlFcXM0VWFiUl9oVEMtMFQ3TDVXTTBSN2pSXzN2?oc=5",
+        "pubDate": "Tue, 22 Dec 2026 23:22:40 GMT"
+      },
+      {
+        "title": "台積電ADR挫3%台指期夜盤跌334點台股關注AI權值股| 證券",
+        "source": "中央社 CNA",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fbVpVODVCV0hTblo1ODJkT0JsVGx6Q0psQTdfelR1NnpPNlBLOVFpbWI4T0hXdmhiVlFVSnNhUTJFRmRCTS0zVm1RcDJSdHlhSEN0dUo1V2ZWSUppYXc?oc=5",
+        "pubDate": "Tue, 22 Dec 2026 23:51:00 GMT"
+      },
+      {
+        "title": "《美股》出口管制重創AI股、費半 稀土股逆勢飆 - 頭條新聞 - 新聞",
+        "source": "MoneyDJ理財網",
+        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcGVaWXhhbVJmNnNzV09qWGlJQ3lvYUVTV01TdWljMmxWTUYxSG84aGZFd2Y4Q0NnNEFraFBVZjlVUF9PMUh4YnBnaVNqNmM1TGNYUlR1UDBUSWd0em5YZkFqMFVOZEdRMVNiOUhmUTIwZGdmTnc5cE5DeFZDZDJLRkFpM0VRMmo3OG4xcXp2UGl6QQ?oc=5",
+        "pubDate": "Tue, 22 Dec 2026 22:55:00 GMT"
+      },
+      {
+        "title": "謝金河：台股與輝達命運同步　揭露1台廠高層將退休",
+        "source": "ETtoday財經雲",
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBrb2xSbU5QOFVQb0FlNEwwRzA2bjhzdHpfMS00akNPWWstYUUyRFl5WW5JbnduMDNWdHFETU4xV3c5YkxycUhCdDRtUTQtcWEyQUHSAVBBVV95cUxQWkt6R3dKbzNKNjA4TTJxN0lUcVBtSVVTdlEwb2NkNjE1VlVubW5mcXJnMGxNV3FXdXE4SkpzNnhMRFVsVC1sTzFfWExUMjZmMg?oc=5",
+        "pubDate": "Tue, 22 Dec 2026 22:07:00 GMT"
+      },
+      {
+        "title": "【美股盤勢】出口禁令重擊，費半急殺逾4.5%（2026.12.23）",
+        "source": "CMoney投資網誌",
+        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSHgwT1BmekJIZlNZWkdCRHJnYXUxY21DOXN2ek1ha0FUSTBWVTA1cDd0YkMxS2x4cDR4RVI3VTgxWWZSQmg5a2RWR2RsZFdQQTdxNllaV2pSSUtFSnZJYzNld2xQNnFoaW50MDNlVjRjUlBaMkZ2ci1Rck1ndXZKZHlLc1FFM0F1a2NoUmp3?oc=5",
+        "pubDate": "Tue, 22 Dec 2026 23:02:19 GMT"
+      }
+    ]
+  },
+  "post": null
+}

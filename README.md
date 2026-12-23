@@ -10,5 +10,12 @@
   - **KD 隨機指標 (9, 3, 3)**：標註 80 超買 / 20 超賣線，並在交叉點標記 `▲金叉` / `▼死叉`。
   - **外資籌碼買賣超（張）＋ 外資持股比例（%）**：可切換外資、三大法人合計或投信買賣超，並標註連買賣與持股變化。
 - **精簡綜合建議與折疊明細**：頂部一眼掌握綜合評分、建議方向與關鍵價位，下方可展開詳細文字說明與近 10 日三大法人明細表。
+- **每日盤前／盤後 AI 新聞與盤勢分析**：透過 GitHub Actions 於每個交易日台灣時間 `08:25`（盤前）與 `16:15`（盤後）自動抓取美股指數（NASDAQ、費半、台積電 ADR）、大盤三大法人籌碼與即時財經新聞，產出盤勢總評、多空劇本與催化劑。
 
-> 免責聲明：本工具僅提供歷史行情技術指標與籌碼整理分析，不構成任何投資建議。
+## 啟用 Gemini AI 深度研報（免費額度）
+1. 前往 [Google AI Studio](https://aistudio.google.com/apikey) 免費建立一把 Gemini API Key。
+2. 到本倉庫的 **Settings → Secrets and variables → Actions → New repository secret**。
+3. 新增 Secret：Name 填 `GEMINI_API_KEY`，Secret 貼上剛剛的 Key。
+4. 到倉庫 **Actions → Daily Taiwan Market Brief → Run workflow** 即可立即測試產出 AI 盤勢研報（之後每個交易日盤前／盤後會自動更新）。
+
+> 免責聲明：本工具僅提供歷史行情技術指標、籌碼與新聞整理分析，不構成任何投資建議。
