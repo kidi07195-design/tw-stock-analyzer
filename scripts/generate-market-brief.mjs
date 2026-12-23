@@ -197,8 +197,53 @@ async function fetchNews() {
   return merged.slice(0, 10);
 }
 
+async function discoverGeminiModels(apiKey) {
+  const defaults = [
+    'gemini-flash-latest',
+    'gemini-2.5-flash',
+    'gemini-2.5-flash-lite',
+    'gemini-3-flash-preview',
+    'gemini-3.0-flash',
+    'gemini-2.0-flash',
+  ];
+  try {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100', {
+      headers: { 'x-goog-api-key': apiKey },
+    });
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => '');
+      console.warn(`Gemini model list failed: HTTP ${res.status} ${errBody.slice(0, 180)}`);
+      return defaults;
+    }
+    const json = await res.json();
+    const excludeRe = /(tts|image|embedding|audio|live|aqa|veo|imagen|robotics|computer-use|vision|exp-03|learnlm|gemma)/i;
+    const valid = (json.models || [])
+      .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+      .map((m) => String(m.name || '').replace(/^models\//, ''))
+      .filter((name) => name.startsWith('gemini-') && !excludeRe.test(name));
+
+    const rank = (name) => {
+      if (name === 'gemini-flash-latest') return 0;
+      if (/^gemini-2\.5-flash$/.test(name)) return 1;
+      if (/^gemini-3.*flash/.test(name) && !/lite/i.test(name)) return 2;
+      if (/^gemini-2\.5-flash-lite$/.test(name)) return 3;
+      if (/flash/i.test(name) && !/lite/i.test(name)) return 4;
+      if (/flash/i.test(name)) return 5;
+      if (name === 'gemini-pro-latest') return 6;
+      return 7;
+    };
+
+    const sorted = [...new Set(valid)].sort((a, b) => rank(a) - rank(b) || b.localeCompare(a));
+    console.log('Discovered Gemini models:', sorted.slice(0, 8).join(', ') || '(none)');
+    return sorted.length ? sorted.slice(0, 6) : defaults;
+  } catch (err) {
+    console.warn('Gemini model discovery error:', err.message);
+    return defaults;
+  }
+}
+
 async function generateWithGemini(apiKey, context) {
-  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  const models = await discoverGeminiModels(apiKey);
   const sessionLabel = context.session === 'pre' ? '盤前分析（開盤前觀察）' : '盤後復盤（收盤後與明日推演）';
 
   const prompt = `你是一位嚴謹、專業且言簡意賅的台灣股市研究分析師。請根據以下最新國際盤數據、台股三大法人籌碼與即時財經新聞，產出「${sessionLabel}」的結構化 JSON 研報（繁體中文）。
@@ -235,19 +280,37 @@ ${context.news.map((n, i) => `${i + 1}. [${n.source}] ${n.title}`).join('\n')}
   let lastErr = null;
   for (const model of models) {
     try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetchJson(url, 25000, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.35,
-            responseMimeType: 'application/json',
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 30000);
+      let res;
+      try {
+        res = await fetch(url, {
+          method: 'POST',
+          signal: ctrl.signal,
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
           },
-        }),
-      });
-      const text = res?.candidates?.[0]?.content?.parts?.[0]?.text;
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.35,
+              responseMimeType: 'application/json',
+            },
+          }),
+        });
+      } finally {
+        clearTimeout(timer);
+      }
+
+      if (!res.ok) {
+        const bodyTxt = await res.text().catch(() => '');
+        throw new Error(`HTTP ${res.status} ${bodyTxt.slice(0, 180)}`);
+      }
+      const data = await res.json();
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const text = parts.map((p) => p.text || '').join('').trim();
       if (!text) throw new Error('Empty Gemini response');
       const cleaned = text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
       const parsed = JSON.parse(cleaned);
