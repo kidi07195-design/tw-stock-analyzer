@@ -1,105 +1,154 @@
 {
-  "updatedAt": "2026-12-30T08:56:40.001Z",
-  "latestSession": "post",
+  "updatedAt": "2026-12-31T01:26:55.931Z",
+  "latestSession": "pre",
   "pre": {
     "session": "pre",
     "sessionLabel": "盤前分析",
-    "date": "2026-12-30",
-    "time": "09:29",
-    "updatedAt": "2026-12-30T01:29:30.051Z",
+    "date": "2026-12-31",
+    "time": "09:26",
+    "updatedAt": "2026-12-31T01:26:55.931Z",
     "engine": "gemini",
-    "model": "gemini-3.6-flash",
-    "outlook": "偏多震盪",
-    "outlookSentiment": "up",
-    "headline": "美半導體拉回壓抑開盤，三大法人大買381億支撐偏多震盪",
-    "summary": "受到費半重挫近2%與美股拉回影響，台股開盤料將承壓。惟昨日三大法人合買381.1億元籌碼基底雄厚，預期短線呈偏多高檔震盪，建議逢低留意權值股買盤支撐。",
+    "model": "gemini-3.5-flash",
+    "outlook": "偏空震盪",
+    "outlookSentiment": "down",
+    "headline": "美股三連黑與夜盤重挫，台股封關面臨回檔壓力",
+    "summary": "受美股連三黑及台指期夜盤重挫720點影響，台股開盤承受回檔壓力。外資賣超與台幣走貶短期不利多頭，建議封關前逢高控管部位並觀察權值股支撐。",
     "bullCase": [
-      "外資與投信買超持續擴大，帶動電子權值股回穩",
-      "台積電現貨展現抗跌韌性，加權指數守穩38500點"
+      "台積電開低走高並守穩關鍵整數關卡",
+      "內資法人擴大買超補位消化外資賣壓"
     ],
     "bearCase": [
-      "費半跌勢擴大引發科技股賣壓，拖累大盤回測低點",
-      "外資買盤中斷或台幣貶值，引發高檔獲利了結賣壓"
+      "外資現貨加速賣超且台幣持續貶值",
+      "費半與美股科技股賣壓擴大再創新低"
     ],
     "catalysts": [
       {
-        "topic": "美股與半導體",
+        "topic": "美股與Fed態度",
         "sentiment": "down",
-        "impact": "費半大跌1.94%與納指回檔，短期壓抑台股電子族群"
+        "impact": "美股連三黑且Fed紀要偏鷹，費半重挫失守月線"
       },
       {
-        "topic": "法人籌碼面",
+        "topic": "台積電與夜盤",
+        "sentiment": "down",
+        "impact": "TSM ADR跌逾1.5%，台指期夜盤大跌720點"
+      },
+      {
+        "topic": "法人籌碼與匯率",
+        "sentiment": "down",
+        "impact": "外資賣超164.4億且台幣貶值，資金提現離場"
+      },
+      {
+        "topic": "半導體資本支出",
         "sentiment": "up",
-        "impact": "三大法人單日合買381.1億元，提供大盤強勁下檔支撐"
-      },
-      {
-        "topic": "台積電ADR",
-        "sentiment": "neutral",
-        "impact": "台積電ADR微跌0.02%，表現相對持穩有助權值股抗跌"
-      },
-      {
-        "topic": "外匯市場",
-        "sentiment": "neutral",
-        "impact": "台幣兌美元維持於33.06，資金動向暫維持平穩狀態"
+        "impact": "大摩預估台積電2027年資本支出衝850億美元"
       }
     ],
     "watchPoints": [
-      "觀察半導體族群受費半回檔影響之開低走勢與買盤承接力",
-      "留意外資現貨買超連續性及新台幣33.06元關卡之動向",
-      "關注加權指數能否守穩38503點昨收位置作為強弱指標"
+      "台積電開盤跌幅及能否出現低檔護盤買盤",
+      "新台幣匯率是否持續貶值加劇外資撤出",
+      "封關前的提現避險賣壓與整數關卡支撐"
     ],
     "indices": [
       {
         "key": "twii",
         "label": "加權指數",
         "symbol": "^TWII",
-        "close": 38503,
-        "changePct": 1.67
+        "close": 38505,
+        "changePct": -0.7
       },
       {
         "key": "nasdaq",
         "label": "NASDAQ",
         "symbol": "^IXIC",
-        "close": 24936,
-        "changePct": -0.61
+        "close": 24730,
+        "changePct": -0.83
       },
       {
         "key": "sox",
         "label": "費城半導體",
         "symbol": "^SOX",
-        "close": 9635,
-        "changePct": -1.94
+        "close": 9491,
+        "changePct": -1.49
       },
       {
         "key": "sp500",
         "label": "S&P 500",
         "symbol": "^GSPC",
-        "close": 7393,
-        "changePct": -0.34
+        "close": 7331,
+        "changePct": -0.84
       },
       {
         "key": "tsm",
         "label": "台積電 ADR",
         "symbol": "TSM",
-        "close": 348.03,
-        "changePct": -0.02
+        "close": 342.59,
+        "changePct": -1.56
       },
       {
         "key": "usdtwd",
         "label": "美元/台幣",
         "symbol": "TWD=X",
-        "close": 33.06,
-        "changePct": 0
+        "close": 33.08,
+        "changePct": 0.24
       }
     ],
     "instTotal": {
-      "date": "2026-12-29",
-      "foreignBillion": 224.4,
-      "trustBillion": 83.2,
-      "dealerBillion": 73.4,
-      "totalBillion": 381.1
+      "date": "2026-12-30",
+      "foreignBillion": -164.4,
+      "trustBillion": 19.6,
+      "dealerBillion": 64,
+      "totalBillion": -80.8
     },
-    "news": []
+    "news": [
+      {
+        "title": "台積電 ADR 週三盤前漲逾 2% 大摩估 2027 年資本支出衝 850 億美元",
+        "source": "Yahoo股市",
+        "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxORldOS0tVcXIybGhKMEpjYmR4VURjVzZRelRaNFZtOU9zX2lNRGFrMFIzNUYwaVJudng0Z0JVWldRdGRNLXdHX2x4elEtTkpLcXhuRnJzRWc5aVI0TVJJbzcxWjM2akxULXZ1S1REUW5Gb2lOeUVzREcwZXVzUTRtdkxPRmNuc1pSWlZmclh6ckhaWFZVckZpNWphcXkyU2tDN3dzbkIybUVhY2NtSGpESjdzMnFrdTRyQUtxX3ZvY0huZk1sWnE5MEU5SUhja0hpckY0RWxFeFRQbDBnSkMyaWl3MTljc0RiMDM3X0xvd1A2WDBCWVE?oc=5",
+        "pubDate": "Wed, 30 Dec 2026 22:33:54 GMT"
+      },
+      {
+        "title": "美股收盤》道瓊跌493點連3黑！ 台積電ADR續挫",
+        "source": "自由財經",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE41UGs5THU2ektsTzhIYVB1VGRLcklSZUlhREVXZ01WeEJ4VVRFZ2xyN0dYbnlWT3J3VHNkUmtQaXdOVGtRZ1lCS3BpSm9KVmVUMjZXNkMybVdmY2pKanAw0gFkQVVfeXFMTlN2czJqaVpLUEN6dWRORW1FNlhZZkphSXR2Y3kzOHZDeHhIbHR0Z0kwSFI3VVoyQzRINkwycjlhQklCV0FaY3YzbWxoNzdxNlNjLXFRdjZvUlNET2NVSWJfbFU3NQ?oc=5",
+        "pubDate": "Wed, 30 Dec 2026 22:02:11 GMT"
+      },
+      {
+        "title": "台積電ADR收盤再跌0.4% 台指期跌720點",
+        "source": "UDN",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5BNVYxS3VoWUY1anpVTno4U0w3MXpLNThVVTFZcW83OUkwN1puZzdPNU52N1kzc0MtelgtakQzVGtVNElKUHYwQVA2SnZVV2Jv?oc=5",
+        "pubDate": "Wed, 30 Dec 2026 22:52:26 GMT"
+      },
+      {
+        "title": "台股封關藏玄機！「6檔」暗藏卡位密碼",
+        "source": "三立新聞",
+        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE02UWkzZlVXN0pORmpObzRNc19YaFpYNUxHajYybjhpV3REUHU3Y2kxOFd1V1hGTVdLZENIU0hOOGJFRGlkVVlCT0xFdw?oc=5",
+        "pubDate": "Wed, 30 Dec 2026 22:35:46 GMT"
+      },
+      {
+        "title": "【測試】【PRIME盤前1231】美股連三黑、費半收低於月線，Fed紀錄偏鷹｜豐雲學堂2026 年 12 月",
+        "source": "永豐金證券",
+        "link": "https://news.google.com/rss/articles/CBMiigNBVV95cUxPWXIxamMyYUF4WXZ1Q2ozZkw3X2loN2V4WmhsNVRVMmltcS1vamhRSFd4RzJjTEZNLWdPYTRfWVgyUmpTSHlVenB2MDNHOHF1ei1YSmR3ODhQZkRKd1lVcjRfTHhZbkF0Y0h3VVl2Q0ljRk9tQ2ZlS2ZHaGhzSnphREVEeDlqSGVVdkdWWFk3UkZfOUVNamFHRHlORUV6Y3NaV2YtSXA4OTVMUUQtajhfQnJkZlZOY0o2MDdBRGRVbjZsRDRJdlZYQl91QlV6VEhyREtiRDV1UEI3dTdoSC1BUWdTQXB1ZEo0eW1qcWxGNWFncnh5cm9GeFpZdzZyNUdGdUhGQjBWN1c0dWltSmVSVHp4UGNCLVU1UXl5OGxmWkJ6MWdOZ3VVRGgzaDdaWklUTXNKZWQ3djlLY1p3SzZMYlg5SjN4ZkM3cUZKYkdnXzZMWE1uYXV2QWRlQ2JTVkNpVC14TXhaYXJ5X3plQXhtWno4VEZJc2ZoS3BtdkRBTmM5Vlp4SXlXR0V3?oc=5",
+        "pubDate": "Thu, 31 Dec 2026 00:33:50 GMT"
+      },
+      {
+        "title": "台指期夜盤跌720點、費半下跌1.49%，聯陽(3014)連2日漲停-CMoney研究員發文",
+        "source": "CMoney投資網誌",
+        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcUx0SHF4ek9nWTFreVo4WmtMTE1xOU1PY1E1TEZZS0lpLVloMjJTQ21FS0JtYXo1am5ySVM3WkxkWVBIVjlNQ1ZOeG1YWmp4WmdTeFB6c0N4WWNJRHI3dW9Nb2dyMWthVEM5Qzd3Y09OTVJQVGhuR3FjN1Q2ZzVuR194UU5pTjd4ZHc?oc=5",
+        "pubDate": "Wed, 30 Dec 2026 23:15:20 GMT"
+      },
+      {
+        "title": "台股封關前拚站回4萬點！法人看好多頭延續 元月先戰年線、再攻42K",
+        "source": "工商時報",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB5Z05zelA5WDdYUXpyR2pmNWJaYUU1TlVER0NXd3AyWVNERmh0c2N4S0RSZGNBMk44S3UwWFBHU3hQMnltei1nYm1DTmMxUk9VX04wNTdTeXc5Y2hLTXlR?oc=5",
+        "pubDate": "Wed, 30 Dec 2026 19:00:00 GMT"
+      },
+      {
+        "title": "台股收復39K卻遇利空！費半重挫1.5％、輝達跌2.5％ 股海老牛揭2026封關行情",
+        "source": "FTNN 新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE4yT0VFU2dLWmRlWG4td0NnT1o4MlJYalpnM2FueEJOblNmZ0ZiMFlEZmtKa3ZsRDA4ZDJNc2Y0SmRaSEtvZDNBNkd4TQ?oc=5",
+        "pubDate": "Wed, 30 Dec 2026 23:46:00 GMT"
+      }
+    ]
   },
   "post": {
     "session": "post",
