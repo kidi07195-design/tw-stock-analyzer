@@ -1,152 +1,147 @@
 {
-  "updatedAt": "2026-12-31T08:55:03.724Z",
-  "latestSession": "post",
+  "updatedAt": "2027-01-01T01:35:08.612Z",
+  "latestSession": "pre",
   "pre": {
     "session": "pre",
     "sessionLabel": "盤前分析",
-    "date": "2026-12-31",
-    "time": "09:26",
-    "updatedAt": "2026-12-31T01:26:55.931Z",
-    "engine": "gemini",
-    "model": "gemini-3.5-flash",
-    "outlook": "偏空震盪",
+    "date": "2027-01-01",
+    "time": "09:35",
+    "updatedAt": "2027-01-01T01:35:08.612Z",
+    "engine": "rule_fallback",
+    "model": "rule-engine-v1",
+    "outlook": "偏空",
     "outlookSentiment": "down",
-    "headline": "美股三連黑與夜盤重挫，台股封關面臨回檔壓力",
-    "summary": "受美股連三黑及台指期夜盤重挫720點影響，台股開盤承受回檔壓力。外資賣超與台幣走貶短期不利多頭，建議封關前逢高控管部位並觀察權值股支撐。",
+    "headline": "美股那指 -0.96%、加權 +0.78%，留意量能與法人動向",
+    "summary": "前夜費城半導體 -1.6%、台積電 ADR -0.35%、NASDAQ -0.96%。最近交易日大盤外資 賣超 214.7 億元、三大法人合計 -199.4 億元。開盤建議先觀察權值電子與半導體族群承接力道，留意跳空缺口與布林中軌支撐。",
     "bullCase": [
-      "台積電開低走高並守穩關鍵整數關卡",
-      "內資法人擴大買超補位消化外資賣壓"
+      "台積電與權值股迅速收斂跌幅並站回短期均線／布林中軌",
+      "外資現貨賣壓縮減或轉買，搭配成交量溫和放大"
     ],
     "bearCase": [
-      "外資現貨加速賣超且台幣持續貶值",
-      "費半與美股科技股賣壓擴大再創新低"
+      "費半弱勢拖累半導體開低走低，量增跌破關鍵支撐",
+      "美元走強台幣偏貶且外資連續大額提款權值股"
     ],
     "catalysts": [
       {
-        "topic": "美股與Fed態度",
+        "topic": "費半與台積電 ADR",
         "sentiment": "down",
-        "impact": "美股連三黑且Fed紀要偏鷹，費半重挫失守月線"
+        "impact": "費半 -1.6%、台積電 ADR -0.35%，直接牽動台股半導體開盤氣氛"
       },
       {
-        "topic": "台積電與夜盤",
+        "topic": "大盤法人籌碼",
         "sentiment": "down",
-        "impact": "TSM ADR跌逾1.5%，台指期夜盤大跌720點"
+        "impact": "外資 -214.7 億、投信 -3.9 億"
       },
       {
-        "topic": "法人籌碼與匯率",
-        "sentiment": "down",
-        "impact": "外資賣超164.4億且台幣貶值，資金提現離場"
-      },
-      {
-        "topic": "半導體資本支出",
-        "sentiment": "up",
-        "impact": "大摩預估台積電2027年資本支出衝850億美元"
+        "topic": "即時新聞風向",
+        "sentiment": "neutral",
+        "impact": "【1231台股盤後】加權守穩月線上震盪、櫃買創高表態！強"
       }
     ],
     "watchPoints": [
-      "台積電開盤跌幅及能否出現低檔護盤買盤",
-      "新台幣匯率是否持續貶值加劇外資撤出",
-      "封關前的提現避險賣壓與整數關卡支撐"
+      "觀察開盤前 30 分鐘預估量能與台積電開盤位置",
+      "檢視自選股 KD 是否出現黃金／死亡交叉與布林帶寬變化",
+      "追蹤盤後外資期現貨同步動向確認趨勢延續性"
     ],
     "indices": [
       {
         "key": "twii",
         "label": "加權指數",
         "symbol": "^TWII",
-        "close": 38505,
-        "changePct": -0.7
+        "close": 39076,
+        "changePct": 0.78
       },
       {
         "key": "nasdaq",
         "label": "NASDAQ",
         "symbol": "^IXIC",
-        "close": 24730,
-        "changePct": -0.83
+        "close": 24493,
+        "changePct": -0.96
       },
       {
         "key": "sox",
         "label": "費城半導體",
         "symbol": "^SOX",
-        "close": 9491,
-        "changePct": -1.49
+        "close": 9340,
+        "changePct": -1.6
       },
       {
         "key": "sp500",
         "label": "S&P 500",
         "symbol": "^GSPC",
-        "close": 7331,
-        "changePct": -0.84
+        "close": 7266,
+        "changePct": -0.9
       },
       {
         "key": "tsm",
         "label": "台積電 ADR",
         "symbol": "TSM",
-        "close": 342.59,
-        "changePct": -1.56
+        "close": 341.38,
+        "changePct": -0.35
       },
       {
         "key": "usdtwd",
         "label": "美元/台幣",
         "symbol": "TWD=X",
-        "close": 33.08,
-        "changePct": 0.24
+        "close": 33.07,
+        "changePct": 0.18
       }
     ],
     "instTotal": {
-      "date": "2026-12-30",
-      "foreignBillion": -164.4,
-      "trustBillion": 19.6,
-      "dealerBillion": 64,
-      "totalBillion": -80.8
+      "date": "2026-12-31",
+      "foreignBillion": -214.7,
+      "trustBillion": -3.9,
+      "dealerBillion": 19.3,
+      "totalBillion": -199.4
     },
     "news": [
       {
-        "title": "台積電 ADR 週三盤前漲逾 2% 大摩估 2027 年資本支出衝 850 億美元",
-        "source": "Yahoo股市",
-        "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxORldOS0tVcXIybGhKMEpjYmR4VURjVzZRelRaNFZtOU9zX2lNRGFrMFIzNUYwaVJudng0Z0JVWldRdGRNLXdHX2x4elEtTkpLcXhuRnJzRWc5aVI0TVJJbzcxWjM2akxULXZ1S1REUW5Gb2lOeUVzREcwZXVzUTRtdkxPRmNuc1pSWlZmclh6ckhaWFZVckZpNWphcXkyU2tDN3dzbkIybUVhY2NtSGpESjdzMnFrdTRyQUtxX3ZvY0huZk1sWnE5MEU5SUhja0hpckY0RWxFeFRQbDBnSkMyaWl3MTljc0RiMDM3X0xvd1A2WDBCWVE?oc=5",
-        "pubDate": "Wed, 30 Dec 2026 22:33:54 GMT"
-      },
-      {
-        "title": "美股收盤》道瓊跌493點連3黑！ 台積電ADR續挫",
-        "source": "自由財經",
-        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE41UGs5THU2ektsTzhIYVB1VGRLcklSZUlhREVXZ01WeEJ4VVRFZ2xyN0dYbnlWT3J3VHNkUmtQaXdOVGtRZ1lCS3BpSm9KVmVUMjZXNkMybVdmY2pKanAw0gFkQVVfeXFMTlN2czJqaVpLUEN6dWRORW1FNlhZZkphSXR2Y3kzOHZDeHhIbHR0Z0kwSFI3VVoyQzRINkwycjlhQklCV0FaY3YzbWxoNzdxNlNjLXFRdjZvUlNET2NVSWJfbFU3NQ?oc=5",
-        "pubDate": "Wed, 30 Dec 2026 22:02:11 GMT"
-      },
-      {
-        "title": "台積電ADR收盤再跌0.4% 台指期跌720點",
-        "source": "UDN",
-        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5BNVYxS3VoWUY1anpVTno4U0w3MXpLNThVVTFZcW83OUkwN1puZzdPNU52N1kzc0MtelgtakQzVGtVNElKUHYwQVA2SnZVV2Jv?oc=5",
-        "pubDate": "Wed, 30 Dec 2026 22:52:26 GMT"
-      },
-      {
-        "title": "台股封關藏玄機！「6檔」暗藏卡位密碼",
-        "source": "三立新聞",
-        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE02UWkzZlVXN0pORmpObzRNc19YaFpYNUxHajYybjhpV3REUHU3Y2kxOFd1V1hGTVdLZENIU0hOOGJFRGlkVVlCT0xFdw?oc=5",
-        "pubDate": "Wed, 30 Dec 2026 22:35:46 GMT"
-      },
-      {
-        "title": "【測試】【PRIME盤前1231】美股連三黑、費半收低於月線，Fed紀錄偏鷹｜豐雲學堂2026 年 12 月",
+        "title": "【1231台股盤後】加權守穩月線上震盪、櫃買創高表態！強勢動能鎖定【中華資安】【大世科】【瑞祺電通】",
         "source": "永豐金證券",
-        "link": "https://news.google.com/rss/articles/CBMiigNBVV95cUxPWXIxamMyYUF4WXZ1Q2ozZkw3X2loN2V4WmhsNVRVMmltcS1vamhRSFd4RzJjTEZNLWdPYTRfWVgyUmpTSHlVenB2MDNHOHF1ei1YSmR3ODhQZkRKd1lVcjRfTHhZbkF0Y0h3VVl2Q0ljRk9tQ2ZlS2ZHaGhzSnphREVEeDlqSGVVdkdWWFk3UkZfOUVNamFHRHlORUV6Y3NaV2YtSXA4OTVMUUQtajhfQnJkZlZOY0o2MDdBRGRVbjZsRDRJdlZYQl91QlV6VEhyREtiRDV1UEI3dTdoSC1BUWdTQXB1ZEo0eW1qcWxGNWFncnh5cm9GeFpZdzZyNUdGdUhGQjBWN1c0dWltSmVSVHp4UGNCLVU1UXl5OGxmWkJ6MWdOZ3VVRGgzaDdaWklUTXNKZWQ3djlLY1p3SzZMYlg5SjN4ZkM3cUZKYkdnXzZMWE1uYXV2QWRlQ2JTVkNpVC14TXhaYXJ5X3plQXhtWno4VEZJc2ZoS3BtdkRBTmM5Vlp4SXlXR0V3?oc=5",
-        "pubDate": "Thu, 31 Dec 2026 00:33:50 GMT"
+        "link": "https://news.google.com/rss/articles/CBMixARBVV95cUxNVUJlTW5yQV9CWEw2dFdzY2dCemticE1saHZZMWRFZklpbVRCSlZObXpWNHYzdTFhWlNVV1BoVDZCMGE4b3BEOENWTEFfeXhCcEFMSzdpcTlLSDB3YVRlV1ZmZmVteklrdjdvODdRREplY3FjWmM5MG5jXzJVTkg1WWR5QS11d2dzeXVoSUZHaXV3WkZZdHlkWmJXeVZqYW14cmF6bVBCWDg1TlRMbjhzMlVGVGJhNjdWTzZieW1wUFhrb3pyaWFxNlYteHpPcWRCTy1WRS15SE54RG5PbTAzVzJjdFFpSTEwTVFFRGpudm5uWjdnUHp3RFhQUldaakdrNmFqUW9ZRWlxUlcxUGU1bjdfamszSXRpUUlGVmZFX3lGM3NkTDhEdlZaOG9wVEFScDVpUzk0NERvVFBkUWJ0R3ppdy1wcEM4QVdQZHBDVDJsNzFhbVNCSC1aNDBoNjA1MzB5eHBzRXR4Z3Y3YnJvMDhxZFh2M2F6MFM3bGhadmdDWVJyMkIwTTBCUEl6V1NvUEdRSkxCWEQ1YzZ3N24yeHQ3bldkeV9IdGdyd1JSQzBOU0dzc3FEbnhrVEpvY29BNXZjTWRLMGpYek9pdzdsMFVfUnJZd3BvMTdEOVloeXlXRjdhZDhuZUhpUjRFLTAzcEdjV2NZTTJ2SFhrR050dmg5a0QwbW00YWc1UnpJOUpWSWJmdkkyVzgzVWg1NUJMTVVxMUg3TkNwUHJqLThFazJsZ2FselRtcENQbUtDMFVCQzdk?oc=5",
+        "pubDate": "Thu, 31 Dec 2026 21:03:42 GMT"
       },
       {
-        "title": "台指期夜盤跌720點、費半下跌1.49%，聯陽(3014)連2日漲停-CMoney研究員發文",
+        "title": "美股收盤》封關日連4黑！道瓊跌441點 台積電ADR走低",
+        "source": "自由財經",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9YMy1zRjVuX2tJZjdSb0ZRcE5udXRuWjgzWjN6c1JjS1BNR3JadW1jak43aWpHOTVfU0xpOXhUT1luLTZTX0IxYk5lQzlhOVpidlZWTkxfSlROeHFtQWU40gFkQVVfeXFMT2JqemxBUmNjb3Y5Q2hnRjRRMEVXbElOdWZ4NzlsU1NWcjY4Y1RjbHFEYUhadk4xVmVTc04tQzRFSlBsbzhMc2RUVXZ6TXJDS19UbnRnSUx0MVI1NDlFN2VFZVB3Xw?oc=5",
+        "pubDate": "Thu, 31 Dec 2026 22:02:09 GMT"
+      },
+      {
+        "title": "美股收盤／三大指數連四黑 寫逾十年最慘封關日 美伊戰火恐再起添通膨疑慮 | 美股動態 | 國際",
+        "source": "經濟日報",
+        "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBfSzBRSXpnVFB6Rms0TUhha2ZOR1NMdFJqTU9vWUJ5NkRmVTMyMi1KYjd1TGoxZ09QVnhHRzdzVWVfZlFJVVNJdW03UzRCUzZPc05qbkQzTVdGRUFX?oc=5",
+        "pubDate": "Thu, 31 Dec 2026 23:13:51 GMT"
+      },
+      {
+        "title": "台股新興話題「掩護性買權ETF」到底在紅什麼？一次搞懂配息與潛在風險",
+        "source": "ETtoday財經雲",
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1FQnAwU0tGd0EzbF9aTWFWMFlIVElKaDg2RVh0azBreFhhQlV4UDNZVFdjaXVzbjh6RnM3bTlJYk5tT1RaSV9ERHIwWkszRWFISnfSAVBBVV95cUxOdEZTcmpHbHRNeWF4WTNrY0FjVTRkcEhjb3o5dUoyWE5SaVpfSG9lSVJORnJ2OE91bmk5dUVzS3RIRVljOGtpNlNqTlQ4NUNSUQ?oc=5",
+        "pubDate": "Thu, 31 Dec 2026 22:46:00 GMT"
+      },
+      {
+        "title": "美股收盤三大股指集體下跌，半導體存儲與光通信股下行，Anthropic跌超5%",
+        "source": "鉅亨網",
+        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBfS05UX05XYzhVcFoxZlNOd3VVdkJXT3B6TnE5Y29ramlUX1RDbHRQRjh6bEx0bVZ3NFk3VHY4azhncENOd3NMY1hDOA?oc=5",
+        "pubDate": "Fri, 01 Jan 2027 00:05:18 GMT"
+      },
+      {
+        "title": "📊 2027-01-01 台股盤前早報",
+        "source": "vocus.cc",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBsNlhFZWd6WWl6S0E3UE05WjZSeXhiNUVUVFVzSzI5NjFtUmp5N2M3Sm9IdWxmMkk5MTE0ZkhqWGNIZW5sRE5yRDg0X1BJdHdLOGpMX1hGalhvYWhVT1HSAWNBVV95cUxNTk54aGJkYWViRWtNMWs5M1ZsWU1icUEtMnRabFE0VlNQa2YwOGRkaE1PdDJUXzdMZVRUSHpDQzVnc1hOQTYxWkt3eVdLYkJKQXZoRDRyNnVjekZ0WVZtZ0phTDA?oc=5",
+        "pubDate": "Fri, 01 Jan 2027 00:30:49 GMT"
+      },
+      {
+        "title": "台股封關日焦點出爐！華邦電遭賣壓摜跌仍獲自營商敲進79萬張奪冠「這檔」跨足氫能巴士領域添想像",
+        "source": "Yahoo股市",
+        "link": "https://news.google.com/rss/articles/CBMizgRBVV95cUxOVzZmNm90R1IyeTBibG1oSmxiQjVzS1kxY0NyZmVWUVV1SnhRWkRPNHE2bUtNa29hblhJRjBZdGNCRFNUTTc4dElIQ095XzEtSFI4alMxOWRPYU9FX2lKUnlhZ2tvampoOFdQWEFRWldrNURON0JGUkVxYms0WXNEWTh2THA0SzBPZThFZ244OHI5ZnZSUDhLV3JTdEtkX3VDdmRzcHU5N1o3RjE3dDU2M0tmQ01CaFdjYzBOSHV5UnhaUk1QREZubHVoQlBMaGtac1dFclhYMjl5R05uVEVXYzF3X1BwdlRZM2x1WnlVMm9iOWI3YnRod3RUejdYZDEzN1BUQ0hGNHlyRmNHcnNCa0RMcmU5X0c1azV4alZ5NmFmWWdtdVBneVM2Ulk5RVJldlU4cEtybHJqTmY4VUVPa09vX2ZZWlhIZlFJd1BpMHJJREJTT1pLQlBkdFZ4NkRnbkRPV3YzT3VkYzdiMWNyMVY2WGw5eEx3WEZULS1BWDNpNUJhVjVhc0lsZkFqNWEtazQ1MlA0bnVhcDRZSGdJWlJ3Vk9IM2lxZV9FNEtuWFhJVUx2dHdfbWhNMVRlOFJuUkxCbFlaY2Z2b1laMTZ3QkpVdGRaX3NpYjdOaWlTTl8wekpFMWxqNEdNNmc1Zy16NkMyRHFKWl9mWEhrcmliY05PQU5PVGlKTFZ2ZVdqX3hhZWxPRWVlYXlJNGpkdTQ1S3Z1ZGV3bFJwOGUwc2VSZV9hVkw4OHZjdXBxV1lnS1BLMjhrSnBwREtTNXZ4QQ?oc=5",
+        "pubDate": "Thu, 31 Dec 2026 14:20:00 GMT"
+      },
+      {
+        "title": "2027年台股企業獲利預估年增25%至35%，市場分析提資產分散配置-財經焦點情報站",
         "source": "CMoney投資網誌",
-        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcUx0SHF4ek9nWTFreVo4WmtMTE1xOU1PY1E1TEZZS0lpLVloMjJTQ21FS0JtYXo1am5ySVM3WkxkWVBIVjlNQ1ZOeG1YWmp4WmdTeFB6c0N4WWNJRHI3dW9Nb2dyMWthVEM5Qzd3Y09OTVJQVGhuR3FjN1Q2ZzVuR194UU5pTjd4ZHc?oc=5",
-        "pubDate": "Wed, 30 Dec 2026 23:15:20 GMT"
-      },
-      {
-        "title": "台股封關前拚站回4萬點！法人看好多頭延續 元月先戰年線、再攻42K",
-        "source": "工商時報",
-        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB5Z05zelA5WDdYUXpyR2pmNWJaYUU1TlVER0NXd3AyWVNERmh0c2N4S0RSZGNBMk44S3UwWFBHU3hQMnltei1nYm1DTmMxUk9VX04wNTdTeXc5Y2hLTXlR?oc=5",
-        "pubDate": "Wed, 30 Dec 2026 19:00:00 GMT"
-      },
-      {
-        "title": "台股收復39K卻遇利空！費半重挫1.5％、輝達跌2.5％ 股海老牛揭2026封關行情",
-        "source": "FTNN 新聞網",
-        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE4yT0VFU2dLWmRlWG4td0NnT1o4MlJYalpnM2FueEJOblNmZ0ZiMFlEZmtKa3ZsRDA4ZDJNc2Y0SmRaSEtvZDNBNkd4TQ?oc=5",
-        "pubDate": "Wed, 30 Dec 2026 23:46:00 GMT"
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNN2ZvU0JQdmpNSTlOY0FaUWxiLXlDYzJiUklfQU1STzBCcTJoYTlvTHFjQlFQRFlHQ3lHYkhHaDlKMVIyY2VZXzRlYklxUU1ZSmFpai1HbDNXc0ZVMUExNlNnTmNTYkI1WXd6WWJiVkdZNnFKYkM2QU1VQTJmTFZQcmpB?oc=5",
+        "pubDate": "Thu, 31 Dec 2026 23:06:42 GMT"
       }
     ]
   },
