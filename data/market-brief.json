@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T01:35:08.612Z",
-  "latestSession": "pre",
+  "updatedAt": "2027-01-01T08:55:03.638Z",
+  "latestSession": "post",
   "pre": {
     "session": "pre",
     "sessionLabel": "盤前分析",
@@ -148,49 +148,44 @@
   "post": {
     "session": "post",
     "sessionLabel": "盤後復盤",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "time": "16:55",
-    "updatedAt": "2026-12-31T08:55:03.724Z",
-    "engine": "gemini",
-    "model": "gemini-3.5-flash",
+    "updatedAt": "2027-01-01T08:55:03.638Z",
+    "engine": "rule_fallback",
+    "model": "rule-engine-v1",
     "outlook": "偏空震盪",
     "outlookSentiment": "down",
-    "headline": "封關失守39K，美股費半拉回與外資賣超壓抑開局",
-    "summary": "封關日加權指數收跌240點失守三萬九關卡，主要受美股費半下挫與外資單日提款214.7億元壓抑。台幣走貶加上國際半導體走弱，開盤初期宜保守應對，密切留意權值股回測支撐與法人籌碼動向。",
+    "headline": "美股那指 -0.96%、加權 -0.62%，留意量能與法人動向",
+    "summary": "台股加權指數收 38835（-0.62%），搭配美股費半 -1.6%、台積電 ADR -0.67%。最近交易日大盤外資 賣超 214.7 億元、三大法人合計 -199.4 億元。短線盤勢呈「偏空震盪」格局，操作宜嚴守支撐壓力紀律。",
     "bullCase": [
-      "外資賣壓宣洩後轉買，權值股重回短均線上方",
-      "美股費半指數快速止跌回升，引領AI供應鏈反彈"
+      "台積電與權值股迅速收斂跌幅並站回短期均線／布林中軌",
+      "外資現貨賣壓縮減或轉買，搭配成交量溫和放大"
     ],
     "bearCase": [
-      "台幣持續貶值，外資擴大現貨提款與避險賣壓",
-      "美股科技股擴大拉回，權值股失守重要均線支撐"
+      "費半弱勢拖累半導體開低走低，量增跌破關鍵支撐",
+      "美元走強台幣偏貶且外資連續大額提款權值股"
     ],
     "catalysts": [
       {
-        "topic": "權值半導體",
+        "topic": "費半與台積電 ADR",
         "sentiment": "down",
-        "impact": "費半下挫與台積電震盪拉回，短線權值股承壓。"
+        "impact": "費半 -1.6%、台積電 ADR -0.67%，直接牽動台股半導體開盤氣氛"
       },
       {
-        "topic": "外資與匯率",
+        "topic": "大盤法人籌碼",
         "sentiment": "down",
-        "impact": "台幣貶至33.11，外資單日賣超214.7億擴大提款。"
+        "impact": "外資 -214.7 億、投信 -3.9 億"
       },
       {
-        "topic": "美股與國際盤",
-        "sentiment": "down",
-        "impact": "納指與費半齊跌，國際科技股修正拖累台股開局。"
-      },
-      {
-        "topic": "AI與長線題材",
+        "topic": "即時新聞風向",
         "sentiment": "up",
-        "impact": "大摩調升台積電目標價，AI商機提供長線基本面。"
+        "impact": "台股去年狂飆34%！阮慕驊點出「股民沒賺錢」3大教訓 2"
       }
     ],
     "watchPoints": [
-      "台積電能否止跌守住關鍵支撐並帶動電子股止穩",
-      "外資在現貨與期貨市場的籌碼動向是否由賣轉買",
-      "美元對台幣走勢與美股費半指數開盤反彈力道"
+      "觀察開盤前 30 分鐘預估量能與台積電開盤位置",
+      "檢視自選股 KD 是否出現黃金／死亡交叉與布林帶寬變化",
+      "追蹤盤後外資期現貨同步動向確認趨勢延續性"
     ],
     "indices": [
       {
@@ -204,93 +199,93 @@
         "key": "nasdaq",
         "label": "NASDAQ",
         "symbol": "^IXIC",
-        "close": 24730,
-        "changePct": -0.83
+        "close": 24493,
+        "changePct": -0.96
       },
       {
         "key": "sox",
         "label": "費城半導體",
         "symbol": "^SOX",
-        "close": 9491,
-        "changePct": -1.49
+        "close": 9340,
+        "changePct": -1.6
       },
       {
         "key": "sp500",
         "label": "S&P 500",
         "symbol": "^GSPC",
-        "close": 7331,
-        "changePct": -0.84
+        "close": 7266,
+        "changePct": -0.9
       },
       {
         "key": "tsm",
         "label": "台積電 ADR",
         "symbol": "TSM",
-        "close": 341.38,
-        "changePct": -0.35
+        "close": 339.09,
+        "changePct": -0.67
       },
       {
         "key": "usdtwd",
         "label": "美元/台幣",
         "symbol": "TWD=X",
-        "close": 33.11,
-        "changePct": 0.31
+        "close": 33.07,
+        "changePct": 0.18
       }
     ],
     "instTotal": {
       "date": "2026-12-31",
       "foreignBillion": -214.7,
-      "trustBillion": -18.7,
+      "trustBillion": -3.9,
       "dealerBillion": 19.3,
-      "totalBillion": -214.1
+      "totalBillion": -199.4
     },
     "news": [
       {
-        "title": "台股封關留下黑色句點！台積電獲大摩喊3088元目標價湧366億奪成交王AI晶片新商機再點名「這檔」逆勢飆揚",
+        "title": "台股去年狂飆34%！阮慕驊點出「股民沒賺錢」3大教訓 2027年5件事必做",
         "source": "Yahoo股市",
-        "link": "https://news.google.com/rss/articles/CBMi2ARBVV95cUxNbDVLLWFlbHc2cHJURWxJV0R5SS1wTG9teExQZWRLdzhNZ1FDNV9qcHRNc0pqa1JWckZ1MEtjeE5sNzFXUXJxaEhFY3g5NXlnQm1seU9xSHI0YVB5NC1mdzJjMmlDWXYxcGQyNFZ6a0hnS1pzcVdXcnFTZnZtbHMyazBIY2NEWVE2WEc0X0stRjZIV3FJZVdLOF9yZHhzUUU0WktEWDViMjJVMTlIWWoteFNCLUdBblAzLVdjQ3JfNURaeUNZaE0wNmh2NzAzU2V3bmU2V3I1RlVUd1VPbmtUWnhnODJMckpsYm5PM2lTX3BKa2Z0VExnMnM1YXRIb3NOY1RNQmxJN1FlOG5GMk5nT1pPQ0xZVHNLZ0Y5VTM5MlJkYXpzb1pKNWp1VTRCZ2gtNkVmb3Q3bTB2WmY4RGtDVGcxOFF3MENhLTAtaHNEWmdXRFZIaUZTN2FFQjgwRXhlZ3FOTFFvbi11MEE4R2FJOHhtLVpFNy1fX0YyRXR6VXV2QW1qVkwyNk5xWmZ0Vy0zMmJOeTkxWW9xeHV3dlFTcHIwTFBXdnlNd0xwbFAxR21va1htenNrMzRINXhneS12S001WDRDSXFsWVcwbUFDSXZjQkZhRFRHU1Y1Q01xNFRhaWoxSzIzbjI5eGZId1Q0UEYyNnBzb09FXzdCWkVXTzVMbFVmRkI0RUYwSno4TlZZSS1qb3NLRWV3ekJpeUF3OVJZVDlwUUNsd241Sy13WXpCazVjcVlvU0FiYjNBRU9lMC05SmtRMVNyOXd4dkJwLTd3SmNCeWU?oc=5",
-        "pubDate": "Thu, 31 Dec 2026 08:15:00 GMT"
+        "link": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxNaWN5cjNXUk9XcFB2UHVoUnFXSENoYzdIaGhxaTlycjE4Z3FsWEY0Z3l3UW1CWXA1Z21lYkFKVWtrX2RRUFVLaTVnZEdnMHM4MURiNXBYTnJQOTd6dzhCSVc5TmJ2NGJhVzIzbU4wNS01V3I1TmpzWjB5dmhIQXpXMXZWU3NMczc2N0thNDhLdmlKTXFoc20yb0xaZ3N4QklqWDI3YUR1MXFPOEZ5VkNDRFBsTEtfcjhnM1NKRkx4dER1dHl6WXRYcEVvN0RjTnZSLVh4SjlGVW5ISm5YcVZhQy1tTWxxY2loYWRMTExvZl9MXzNvdE1BVC1aWWZydmw2SUZETzdTQUNza0RIWXRaRmZRSWtWVkhUV1F1Q3otX09NZ1VVak5ZMVNJNGFONXlPalRyM1RaSHZSbUtqVUw3WXR6c3B2X1A0ZndUdjROaHNQRjFQY3ZxdDktZDl6aWZObEZMZl9sYXpCTGxBbXByVVNZN3VoR1NLRWhhSFlpa0pwTnptbEd6Mmt5MA?oc=5",
+        "pubDate": "Fri, 01 Jan 2027 07:12:33 GMT"
       },
       {
-        "title": "【即時新聞】受美股費半下挫影響，台積電盤中最低下跌40元至2135元！",
-        "source": "CMoney投資網誌",
-        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdS16dm9FSU04UW5Pc3RYUGNFNGRnX1hJcVBHZnYwMWI0QzYtZlM2MkJGLV90UzBtRmxUUl9jSUNPc2tWTERVTVZHcHRPckdOTDA5amdrYlZyU0RPemFjcUNJYjkwY25xNjlSLVNGaUxVaVZHMnpIbWhWY2lEbVhmRHFERklmcU5HTzNPRGJ2V2g?oc=5",
-        "pubDate": "Thu, 31 Dec 2026 08:44:18 GMT"
-      },
-      {
-        "title": "2026年台股成績單出爐！市值增加逾34兆元 股民資產均增122萬元",
-        "source": "自由財經",
-        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB0eEZ1aldPQ2pBRVRCRmlTbWdlTGVHSDN4LWxpZldPOUxLMUZ4bEFkRFAzc2pzV2RueEl0VkJOWGpDUFQwcHBBWVg2UnhJVXVycTVacm1ydzhxNFJFYzRB0gFkQVVfeXFMT2hzLUNTeGo4b0NNSUhqd2wxTm9qNVdsSTY3UGV6elQxdDJib3dfazhHSnd0cmp6Y3hUeXZ0TDRMZkh5X0szUjgyeDBCa0lRandNaXI2VFlKRmo1RTEwSENOT0EwOQ?oc=5",
-        "pubDate": "Thu, 31 Dec 2026 08:32:15 GMT"
-      },
-      {
-        "title": "【1229台股盤前】量能急縮至5000億、盤中震盪逾千點！本周緊盯AI出口法案，主本比策略鎖定【瑞祺電通】【其陽】【雅特力-KY】｜豐雲學堂2026 年 12 月",
+        "title": "【1230台股盤前】權值領軍反彈近千點、矽晶圓與ABF載板強攻！量能未顯著放大仍屬弱勢反彈，投本比鎖定【聖暉*】【家登】【宏碁】｜豐雲學堂2026 年 12 月",
         "source": "永豐金證券",
-        "link": "https://news.google.com/rss/articles/CBMijgVBVV95cUxOTW5JczEtT3FhUXViZk1OOGYtQWU0NTh0U1VPaG11YzNTTVFKenJ3Z09NdU55TWdCazcyVGtIRmNJZlZmSC15RHVWczhOelZMTXVQd01aelpIS2tKczg4OVZuNmF5dEJOR2hycHFuU3RyRHVuLW9JVzJMMmpxNkxKajA3M3ZXVHdqeUxOTEJvNENtdlU1LXJqeTQ2Z1RoUmVQcHpCMEU5WjAtZE93cXBpN1FJckRKeDlPeXRiMkJjSzJ2UlVQcTQwbmdmaHJVNmMzbUh4Yld4eUxvaGgyclJDajRfSEMyZ0JXdDFXZDNGU0RQS0dSSkVmOHBPcTNPa1BuRUpySUdhWVozSy1hVDd6TjlkVjRYTjI3SDBqQzQ4S3hBdjFTc3ZqNzh2bmpBWnpHelRMa2hHd2hkQndnQjhveTJKOTFTZE9EM0d2UG9QbE44MG82d1REUjhmTDlxOWJTTFNReklJWGkyZm9Td0dmeWNkdGFMejZTbjZaQjNIMk8xQ0dpRTBvbXJaSWlCc3NWOFM2eWI1RDNlYkFWN0lhZjlHbjlEM2JhVzZjSmlRVU1iYlRWdGZYS3RKcGJVNWxMeWdQekVLRjhlT2dtN05RZkNFTXRYS0xrUUcxT1ZUZXQ5VlB1TWI1N0pMUjZ2cW1Edm82VGlPMWdWSlhicVBQOHBJLV9IbnpXNWVXaGRwYm9YV0JUXzlJRGpnbktLN0JqMDNmRWdPMnMxQ05QbmRwanV6alYwVTFWNmF1cHVoTWFhX05UbWRoUTI0N2xpV3d3UDVOWi1XVUFLVHQyTVQwNGRIZVpkek9scHc3Um14ZXJDSDl0WFVCNkRnc1Q1Mk51MGpYWDZkNjVKTHRTdUE?oc=5",
-        "pubDate": "Thu, 31 Dec 2026 01:55:49 GMT"
+        "link": "https://news.google.com/rss/articles/CBMitwVBVV95cUxPeHl4NXRDejVIR2JuOU9BODRhQnBIVG81Sy0wTFB5VGgxbmdtd0xBaEpZbXVuSXpkOUFwZmEzc0tpdTQ3Vk1fQzZ6R0NMVzl5b2IwQ2c3T0RZUnBRXzdTeDQtSlZTQ2lyZWpseWJiZkEtZTBPQVlDbFQ1cldpR05xNm9mU2pFTFNONzI4cEF0SDhmVGpvMS1kX0R3cGpVTTlRa2U2Snk5Qkg4N0daaHBHNmJuV1R0UGJZTmpKNGUxclRVamdaZEZiZUQ1T1hLbEc4blVXMGE4VHl0bzAxS2lPLUpScE1RQV9fRXhpZXM0TU5MdGdSSFNwYjVyYkNRc1BzU0xya2dRcFZESVdEcjk1VE05WGJTc0RlRkpwQng4NDZtS1N1bmlFRkxkdnJBckNfZ3EzX0dvUDc3eHU2TUZsaHJaV0VqTzhWeEU3Z2o3Um1DeGR5NFAyVV9FQjVLRlg0TnRHZExrV3c5UEVmQmg5Z3Zqa0ktU0szXzFSRV9oOGVkay1iM3k2UFV6QjRSNC1TMTBKa3BJeXRLd0hSS0I2RWVDUDEwSDJOcFJtU08wQVlISTdwMTJ2QTNXdlY2dVNqUkE0MEItaXgwS3NuR0VNQlVOYldxaGpIYUZfOXdNeF9DTF9rVTVGZ25Ub0FKOHBqQ2F3S2tudHpLNlZTWk1uc21udmk3Smk5V2NkWk1kWWdSSUpMazg5LXIycE5UbTFJN0owUmlqVkRqWWotM0V0VWxfUUlfTU1xSG9IVkF1OW0tdGc3UmR5enN0MFVERjE0TS1VZXQ3a3BJcUhWOTRydmdNTzlLLXBGUXZZZXBpdkhxWFdGWHNLV1JKMmlOZzB5V0FhYlNCU25VMGJBOEpfZmhQVVdsQ1g3dVplZ3B2cEQ1bjdsSlZSVElIRXlYbnpXcEdtTnkzYw?oc=5",
+        "pubDate": "Fri, 01 Jan 2027 01:46:09 GMT"
       },
       {
-        "title": "台股集團股怎麼看？從 5 大集團、33 檔股票看懂子公司與關聯企業",
-        "source": "口袋證券",
-        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5lTHBwcEtvaHhrM2hnY1NPV2xEN1FLUXZQMVh3dzFoU1duWlFZby1vazlPWXJqaks4ZmZSd3Q0c0lNOUM5QzR4bGlwTDNyMjBSeDVmR2VFV0NiOHEwMVVqcnlwSmluUQ?oc=5",
-        "pubDate": "Thu, 31 Dec 2026 07:55:23 GMT"
+        "title": "逢低加碼不管用？元股先生：台股恐整理到明Q3 資金轉向這「3族群」",
+        "source": "三立新聞",
+        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE0zRjMxT09kV2FGcENQbjVoYXQzelBJQnc4VTBXUUt1X3JvdjBaNUN3SU81Z01wbXZjZXoyQ2t1NzdBd2drN245R2hIUQ?oc=5",
+        "pubDate": "Fri, 01 Jan 2027 07:04:42 GMT"
       },
       {
-        "title": "2026台股漲幅破3成 市場關注央行是否再升息",
-        "source": "公視新聞",
-        "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1JcTBLeTFvbW1kUUJoUlp5Y3habS1xZnQzbmxYR1h6UFZGYlVsQ2trb2VndzFDVVM1cnJkMHNLR0xMQTZ6Zm1OZzVhb2Y2WWs?oc=5",
-        "pubDate": "Thu, 31 Dec 2026 04:54:40 GMT"
+        "title": "美股收盤》封關日連4黑！道瓊跌441點 台積電ADR走低",
+        "source": "自由財經",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9YMy1zRjVuX2tJZjdSb0ZRcE5udXRuWjgzWjN6c1JjS1BNR3JadW1jak43aWpHOTVfU0xpOXhUT1luLTZTX0IxYk5lQzlhOVpidlZWTkxfSlROeHFtQWU40gFkQVVfeXFMT2JqemxBUmNjb3Y5Q2hnRjRRMEVXbElOdWZ4NzlsU1NWcjY4Y1RjbHFEYUhadk4xVmVTc04tQzRFSlBsbzhMc2RUVXZ6TXJDS19UbnRnSUx0MVI1NDlFN2VFZVB3Xw?oc=5",
+        "pubDate": "Thu, 31 Dec 2026 22:02:09 GMT"
       },
       {
-        "title": "《台股盤後》收跌240點/失守39K；季K終止連六紅/全年漲34% - 頭條新聞 - 新聞",
+        "title": "2026年台股封關漲幅高達34.08%，市場震盪與題材輪動劇烈-財經焦點情報站",
+        "source": "CMoney投資網誌",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNT2xDU3RObXRKaXpPck1QZ2R6T3lubmt1bG9XdV83eGtGRzUxelZLWGdCS0J3Sm5OWnF0dHRETDYxOGlualBZTG01WlFvNGNtcERIcHNranN4a0hQcGpUV0tCU3FoNEEwUHk4djJrblNnVXA5c3lhaXBqeFRxd2hjTTN3?oc=5",
+        "pubDate": "Fri, 01 Jan 2027 07:07:28 GMT"
+      },
+      {
+        "title": "台股2026大漲近萬點「一票體感賠慘」？財經作家：別再買2類股",
+        "source": "ETtoday財經雲",
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1oQzlRSi1QQmVpSTB2dGJQMTVVVDNyUGVUSk14UU96cHBrR2l1eFFuMTgwb25neGFZZUlfOVlFSm5OTzg1dXJhOUJ1cjczZ3pRalHSAVBBVV95cUxQaDNFTFRDREdsdGUwc05wYWd4emU2by11T3hBTTl5Rkg3R3pYRlYzNGp4YU9iMEJOSEtKUkJ3TGYtU3lCTzFuenpwUjdXU2hOXw?oc=5",
+        "pubDate": "Fri, 01 Jan 2027 06:58:00 GMT"
+      },
+      {
+        "title": "主動施羅德AI台股 - 基本 - ETF",
         "source": "MoneyDJ理財網",
-        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVzlOMlFhbzk4dTBUVWRmc0xjUmwwLVVNQVdqcUJuOWxKTzlDRGpqTzFZbFNCTEc0UlNmQ2RWSkNEOFFpVHJTbHJBUXBvalRDWW5DQlBUeFRaWnBNc21ESXJxUmRpMkh0ZTFxSnB6bnJVVUZkeEw4VENLa0JZZ0pZSUc5WUpVLVFCMzdrUlc3V2FIdw?oc=5",
-        "pubDate": "Thu, 31 Dec 2026 07:56:00 GMT"
+        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBIMnRqQUtpS2RfVVVtQkJlalFzM2ZMRkNnNTltREd2cENTS0FpcGVqMVRKTjl0OVhoQmxCX0gzeUFZU3lsa3o0S2J1Y3pvQm51RktGUWRhVE1RVk5Fb3BldE80Vk40MG1uZ1NKNl96ZFhCZW9nS2dz?oc=5",
+        "pubDate": "Fri, 01 Jan 2027 06:28:28 GMT"
       },
       {
-        "title": "台股封關日下跌240點收38835點全年大漲近萬點創紀錄| 證券",
-        "source": "中央社 CNA",
-        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBCa2tPRkFLWHp1dkFHWVBNX2pMTGxNTWhaWHF1U3Q4aFlURWFfQ0ZRMTJsNmVfZ0NqRFRxTlp1V2g2MldXODVQUVhiR1k3VVI5TlVHSTlJcnZvRy1TaEE?oc=5",
-        "pubDate": "Thu, 31 Dec 2026 08:32:00 GMT"
+        "title": "台股2026封關寫六大紀錄 量價齊締新猷、外資提款創高、市值衝127兆元",
+        "source": "TradingView",
+        "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFByZXhSRHBqdkszWmUtbF9aOXVHNmVXWnRITXVkbjFtREJ5SlVmOVhHMU5XTkNjS2o2QW53Z0t0ZUliX0hDYUZpZlFTRXlhX0UyRUF3NnpjNmFvaXBLMHVyVjMySzU?oc=5",
+        "pubDate": "Fri, 01 Jan 2027 00:10:06 GMT"
       }
     ]
   }
